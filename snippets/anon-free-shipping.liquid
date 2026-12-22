@@ -1,0 +1,17 @@
+{% doc %}
+  Free shipping progress bar for the cart drawer and cart page. Threshold is set in Theme settings > ANON.
+{% enddoc %}
+{%- if settings.anon_free_shipping > 0 and cart.item_count > 0 -%}
+  {%- liquid
+    assign target = settings.anon_free_shipping | times: 100
+    assign left = target | minus: cart.total_price
+    assign percent = cart.total_price | times: 100 | divided_by: target | at_most: 100
+  -%}
+  <div class="an-ship">
+    <p>
+      {%- if left > 0 -%}You’re <strong>{{ left | money }}</strong> away from free shipping
+      {%- else -%}You’ve unlocked <strong>free shipping</strong>{%- endif -%}
+    </p>
+    <div class="an-ship__track"><span style="width: {{ percent }}%"></span></div>
+  </div>
+{%- endif -%}

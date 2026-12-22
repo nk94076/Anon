@@ -1,0 +1,267 @@
+{
+  "sections": {
+    "quiz": {
+      "type": "anon-quiz",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Which notes pull you in?",
+            "style": "buttons"
+          }
+        },
+        "b2": {
+          "type": "answer",
+          "settings": {
+            "text": "Woody",
+            "products": [
+              "slow-burn",
+              "loud",
+              "remember"
+            ]
+          }
+        },
+        "b3": {
+          "type": "answer",
+          "settings": {
+            "text": "Floral",
+            "products": [
+              "loud",
+              "after",
+              "someone"
+            ]
+          }
+        },
+        "b4": {
+          "type": "answer",
+          "settings": {
+            "text": "Fresh",
+            "products": [
+              "remember",
+              "still-here",
+              "loud"
+            ]
+          }
+        },
+        "b5": {
+          "type": "answer",
+          "settings": {
+            "text": "Amber",
+            "products": [
+              "someone",
+              "after",
+              "slow-burn"
+            ]
+          }
+        },
+        "b6": {
+          "type": "answer",
+          "settings": {
+            "text": "Musk",
+            "products": [
+              "someone",
+              "loud"
+            ]
+          }
+        },
+        "b7": {
+          "type": "answer",
+          "settings": {
+            "text": "Smoky",
+            "products": [
+              "after-midnight",
+              "slow-burn",
+              "loud"
+            ]
+          }
+        },
+        "b8": {
+          "type": "question",
+          "settings": {
+            "question": "Where does your night begin?",
+            "style": "photos"
+          }
+        },
+        "b9": {
+          "type": "answer",
+          "settings": {
+            "text": "A rooftop, city lights below",
+            "products": [
+              "loud",
+              "after-midnight"
+            ],
+            "asset": "anon-loud-4.jpg"
+          }
+        },
+        "b10": {
+          "type": "answer",
+          "settings": {
+            "text": "Home, with late replies",
+            "products": [
+              "someone",
+              "still-here"
+            ],
+            "asset": "anon-remember-6.jpg"
+          }
+        },
+        "b11": {
+          "type": "answer",
+          "settings": {
+            "text": "A dim bar, slow music",
+            "products": [
+              "slow-burn",
+              "remember"
+            ],
+            "asset": "anon-remember-2.jpg"
+          }
+        },
+        "b12": {
+          "type": "answer",
+          "settings": {
+            "text": "Coffee that turns into dinner",
+            "products": [
+              "second-date",
+              "after"
+            ],
+            "asset": "anon-second-date-3.jpg"
+          }
+        },
+        "b13": {
+          "type": "question",
+          "settings": {
+            "question": "Pick a moment.",
+            "style": "photos"
+          }
+        },
+        "b14": {
+          "type": "answer",
+          "settings": {
+            "text": "One more drink",
+            "products": [
+              "loud",
+              "remember"
+            ],
+            "asset": "anon-after-midnight-5.jpg"
+          }
+        },
+        "b15": {
+          "type": "answer",
+          "settings": {
+            "text": "Morning light, fresh sheets",
+            "products": [
+              "still-here",
+              "someone"
+            ],
+            "asset": "anon-someone-1.jpg"
+          }
+        },
+        "b16": {
+          "type": "answer",
+          "settings": {
+            "text": "Fingertips brushing by accident",
+            "products": [
+              "slow-burn",
+              "second-date"
+            ],
+            "asset": "anon-slow-burn-4.jpg"
+          }
+        },
+        "b17": {
+          "type": "answer",
+          "settings": {
+            "text": "After the last text",
+            "products": [
+              "after",
+              "after-midnight"
+            ],
+            "asset": "anon-someone-3.jpg"
+          }
+        },
+        "b18": {
+          "type": "question",
+          "settings": {
+            "question": "What do you want people to feel?",
+            "style": "list"
+          }
+        },
+        "b19": {
+          "type": "answer",
+          "settings": {
+            "text": "They can’t look away",
+            "products": [
+              "loud",
+              "slow-burn"
+            ]
+          }
+        },
+        "b20": {
+          "type": "answer",
+          "settings": {
+            "text": "They know you from somewhere",
+            "products": [
+              "someone",
+              "second-date"
+            ]
+          }
+        },
+        "b21": {
+          "type": "answer",
+          "settings": {
+            "text": "They miss you when you leave",
+            "products": [
+              "after",
+              "still-here"
+            ]
+          }
+        },
+        "b22": {
+          "type": "answer",
+          "settings": {
+            "text": "They’ll replay tonight later",
+            "products": [
+              "remember",
+              "after-midnight"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22"
+      ],
+      "settings": {
+        "heading": "Find your signature scent",
+        "button_label": "Take the scent quiz",
+        "email_step": true,
+        "limit": 5,
+        "open": true,
+        "intro_text": "Four questions. About a minute.",
+        "intro_asset": "anon-hero-stack.webp",
+        "strip": false
+      }
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}

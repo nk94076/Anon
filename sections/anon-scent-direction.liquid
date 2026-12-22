@@ -1,0 +1,52 @@
+<div class="an-dir"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="an-wrap">
+    <div class="an-head{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="an-dir__grid">
+      {%- for block in section.blocks -%}
+        <article class="an-dir__card{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" {{ block.shopify_attributes }}>
+          <div class="an-dir__pic">{%- render 'anon-image', image: block.settings.image, asset: block.settings.asset, alt: '', sizes: '(min-width: 1000px) 25vw, 100vw' -%}</div>
+          <div class="an-dir__body">
+            <h3>{%- if block.settings.product != blank -%}<a href="{{ block.settings.product.url }}">{{ block.settings.title | escape }}</a>{%- else -%}{{ block.settings.title | escape }}{%- endif -%}</h3>
+            {%- if block.settings.line != blank -%}<p>“{{ block.settings.line | escape }}”</p>{%- endif -%}
+            <dl>
+              {%- if block.settings.top != blank -%}<div><dt>Top</dt><dd>{{ block.settings.top | escape }}</dd></div>{%- endif -%}
+              {%- if block.settings.middle != blank -%}<div><dt>Middle</dt><dd>{{ block.settings.middle | escape }}</dd></div>{%- endif -%}
+              {%- if block.settings.base != blank -%}<div><dt>Base</dt><dd>{{ block.settings.base | escape }}</dd></div>{%- endif -%}
+            </dl>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ANON scent direction",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Scent direction" },
+    { "type": "text", "id": "text", "label": "Subheading" },
+    { "type": "text", "id": "anchor", "label": "Link anchor" }
+  ],
+  "blocks": [
+    { "type": "scent", "name": "Fragrance", "settings": [
+      { "type": "product", "id": "product", "label": "Product to link" },
+      { "type": "text", "id": "title", "label": "Name", "default": "Loud" },
+      { "type": "text", "id": "line", "label": "Line" },
+      { "type": "text", "id": "top", "label": "Top notes" },
+      { "type": "text", "id": "middle", "label": "Middle notes" },
+      { "type": "text", "id": "base", "label": "Base notes" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "asset", "label": "Built-in image file" }
+    ] }
+  ],
+  "presets": [{ "name": "ANON scent direction", "blocks": [{ "type": "scent" }, { "type": "scent" }] }]
+}
+{% endschema %}

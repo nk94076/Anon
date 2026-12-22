@@ -1,0 +1,70 @@
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.quick_view -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign collection = section.settings.collection
+  assign count = collection.products_count | default: 0
+-%}
+<div class="an-row"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="an-wrap">
+    <div class="an-head{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <h2>{{ section.settings.heading | default: collection.title | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <anon-rail>
+      <div class="an-rail" data-rail tabindex="0" role="region" aria-label="{{ section.settings.heading | default: collection.title | escape }}">
+        {%- if count > 0 -%}
+          {%- for product in collection.products limit: section.settings.limit -%}
+            {%- render 'anon-card', product: product, section_id: section.id, quick_view: section.settings.quick_view -%}
+          {%- endfor -%}
+        {%- elsif section.settings.samples != blank -%}
+          {%- assign samples = section.settings.samples | split: ',' -%}
+          {%- for sample in samples -%}
+            {%- liquid
+              assign name = sample | strip
+              assign handle = name | handleize
+              assign main_asset = 'anon-bottle-' | append: handle | append: '.webp'
+              assign hover_asset = 'anon-' | append: handle | append: '-1.jpg'
+            -%}
+            <article class="an-card">
+              <div class="an-card__media">
+                {%- render 'anon-image', asset: main_asset, alt: name, class: 'an-card__img an-card__img--main' -%}
+                {%- render 'anon-image', asset: hover_asset, alt: '', class: 'an-card__img an-card__img--hover' -%}
+              </div>
+              <h3 class="an-card__title">{{ name | escape }}</h3>
+            </article>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      <div class="an-pager" data-pager hidden>
+        <button type="button" data-step="-1" aria-label="Previous products">‹</button>
+        <span data-pages aria-live="polite">1 / 1</span>
+        <button type="button" data-step="1" aria-label="Next products">›</button>
+      </div>
+    </anon-rail>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ANON product row",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the collection name." },
+    { "type": "text", "id": "text", "label": "Subheading" },
+    { "type": "range", "id": "limit", "min": 4, "max": 16, "step": 1, "label": "Maximum products", "default": 8 },
+    { "type": "checkbox", "id": "quick_view", "label": "Show quick view", "default": true },
+    { "type": "text", "id": "anchor", "label": "Link anchor", "info": "Lets menus link here, e.g. /#luxury" },
+    { "type": "text", "id": "samples", "label": "Sample bottles", "info": "Shown only while the collection is empty. Clear before launch." },
+    { "type": "paragraph", "content": "Product tags: badge:New shows a badge, note:Turkish Rose adds a scent note under the name." }
+  ],
+  "presets": [{ "name": "ANON product row" }]
+}
+{% endschema %}

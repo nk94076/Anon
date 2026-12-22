@@ -1,0 +1,41 @@
+<div class="an-notes"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="an-wrap">
+    <div class="an-head{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="an-notes__grid" style="--cols: {{ section.blocks.size | at_least: 1 }}">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="an-note" {{ block.shopify_attributes }}>
+          {%- render 'anon-image', image: block.settings.image, asset: block.settings.asset, alt: '', sizes: '(min-width: 800px) 20vw, 60vw' -%}
+          <span>{{ block.settings.title | escape }}{%- if block.settings.text != blank -%}<small>{{ block.settings.text | escape }}</small>{%- endif -%}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ANON shop by note",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by note" },
+    { "type": "text", "id": "text", "label": "Subheading" },
+    { "type": "text", "id": "anchor", "label": "Link anchor" }
+  ],
+  "blocks": [
+    { "type": "note", "name": "Note", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Woody" },
+      { "type": "text", "id": "text", "label": "Text" },
+      { "type": "url", "id": "link", "label": "Link", "info": "/collections/all/woody shows every product tagged Woody." },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "asset", "label": "Built-in image file" }
+    ] }
+  ],
+  "presets": [{ "name": "ANON shop by note", "blocks": [{ "type": "note" }, { "type": "note" }, { "type": "note" }] }]
+}
+{% endschema %}

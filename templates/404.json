@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {}
+    },
+    "signature": {
+      "type": "anon-product-rail",
+      "settings": {
+        "collection": "things-you-feel-later",
+        "heading": "Things You Feel Later",
+        "text": "Four stories. One feeling each.",
+        "limit": 8,
+        "quick_view": true,
+        "anchor": "",
+        "samples": "Loud, Someone, After, Remember"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "signature"
+  ]
+}

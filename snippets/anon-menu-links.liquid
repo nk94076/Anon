@@ -1,0 +1,29 @@
+{% doc %}
+  Turns the links of a rich text setting into menu items.
+  Write (new) after a link to show the NEW badge. Links to pages that do not exist yet are left out.
+
+  @param {string} links - Rich text containing links
+  @param {string} [link_class] - CSS class of each link
+{% enddoc %}
+{%- assign parts = links | split: '<a ' -%}
+{%- for part in parts offset: 1 -%}
+  {%- liquid
+    assign url = part | split: 'href="' | last | split: '"' | first
+    assign rest = part | split: '>'
+    assign attrs = rest | first | append: '>'
+    assign text = part | remove_first: attrs | strip_html | strip
+    assign lower = text | downcase
+    assign is_new = false
+    if lower contains '(new)'
+      assign is_new = true
+      assign text = text | remove: '(new)' | remove: '(New)' | remove: '(NEW)' | strip
+    endif
+    if url contains '/pages/'
+      assign handle = url | split: '/pages/' | last | split: '?' | first | split: '#' | first
+      if pages[handle] == blank
+        continue
+      endif
+    endif
+  -%}
+  <li><a href="{{ url }}" class="{{ link_class }}">{{ text }}{% if is_new %} <span class="an-new">New</span>{% endif %}</a></li>
+{%- endfor -%}

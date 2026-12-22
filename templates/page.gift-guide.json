@@ -1,0 +1,112 @@
+{
+  "sections": {
+    "head": {
+      "type": "anon-page-head",
+      "settings": {
+        "kicker": "Gifts",
+        "heading": "Gift guide",
+        "text": "<p>Don’t know what to say? Give a feeling.</p>",
+        "show_content": true
+      }
+    },
+    "budget": {
+      "type": "anon-notes",
+      "blocks": {
+        "b1": {
+          "type": "note",
+          "settings": {
+            "title": "Under ₹1,500",
+            "link": "/collections/all?filter.v.price.lte=1500",
+            "asset": "anon-someone-4.jpg"
+          }
+        },
+        "b2": {
+          "type": "note",
+          "settings": {
+            "title": "Under ₹2,500",
+            "link": "/collections/all?filter.v.price.lte=2500",
+            "asset": "anon-second-date-5.jpg"
+          }
+        },
+        "b3": {
+          "type": "note",
+          "settings": {
+            "title": "The Luxury Collection",
+            "link": "/collections/the-luxury-collection",
+            "asset": "anon-second-date-6.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Gifts by budget",
+        "text": ""
+      }
+    },
+    "signature": {
+      "type": "anon-product-rail",
+      "settings": {
+        "collection": "things-you-feel-later",
+        "heading": "Things You Feel Later",
+        "text": "Four stories. One feeling each.",
+        "limit": 8,
+        "quick_view": true,
+        "anchor": "",
+        "samples": "Loud, Someone, After, Remember"
+      }
+    },
+    "bundle_link": {
+      "type": "anon-split",
+      "settings": {
+        "kicker": "Sets",
+        "heading": "Build your own set",
+        "text": "<p>Two or three scents, chosen by you.</p>",
+        "button_label": "Start your set",
+        "button_link": "/pages/bundle",
+        "asset": "anon-group-signature.webp",
+        "image_fit": "contain",
+        "image_left": true,
+        "align": "center",
+        "background": "white"
+      }
+    },
+    "luxury": {
+      "type": "anon-product-rail",
+      "settings": {
+        "collection": "the-luxury-collection",
+        "heading": "The Luxury Collection",
+        "text": "Fragrances that feel less like perfume and more like atmosphere.",
+        "limit": 8,
+        "quick_view": true,
+        "anchor": "",
+        "samples": "Still Here, Second Date, Slow Burn, After Midnight"
+      }
+    },
+    "quiz_link": {
+      "type": "anon-split",
+      "settings": {
+        "heading": "Not sure which one?",
+        "text": "<p>Answer four questions for them and we will match a scent.</p>",
+        "button_label": "Take the scent quiz",
+        "button_link": "/pages/quiz",
+        "asset": "anon-spray.jpg",
+        "image_fit": "cover",
+        "image_left": false,
+        "align": "center",
+        "background": "page"
+      }
+    }
+  },
+  "order": [
+    "head",
+    "budget",
+    "signature",
+    "bundle_link",
+    "luxury",
+    "quiz_link"
+  ]
+}

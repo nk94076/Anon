@@ -1,0 +1,43 @@
+{%- if product != blank and product.available -%}
+  {%- assign variant = product.selected_or_first_available_variant -%}
+  {%- assign form_id = 'anon-sticky-' | append: section.id -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <anon-sticky-buy class="an-sticky" inert>
+    <div class="an-sticky__in">
+      {%- if product.featured_image != blank -%}{{ product.featured_image | image_url: width: 120 | image_tag: alt: '', width: 48, height: 48, loading: 'lazy' }}{%- endif -%}
+      <p class="an-sticky__name">{{ product.title | escape }}</p>
+      <product-form data-section-id="{{ section.id }}">
+        {%- form 'product', product, id: form_id, class: 'form an-sticky__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          {%- if product.variants_count > 1 -%}
+            <label class="visually-hidden" for="{{ form_id }}-variant">{{ product.options | join: ' / ' | escape }}</label>
+            <select class="an-select" name="id" id="{{ form_id }}-variant">
+              {%- for option in product.variants -%}
+                <option value="{{ option.id }}" data-price="{{ option.price | money | strip_html | escape }}"{% if option.id == variant.id %} selected{% endif %}{% unless option.available %} disabled{% endunless %}>{{ option.title | escape }}</option>
+              {%- endfor -%}
+            </select>
+          {%- else -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+          {%- endif -%}
+          <button type="submit" name="add" class="an-btn">
+            <span>{{ 'products.product.add_to_cart' | t }} <b data-price>{{ variant.price | money }}</b></span>
+            <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+          <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+        {%- endform -%}
+      </product-form>
+    </div>
+  </anon-sticky-buy>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ANON sticky add to cart",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "paragraph", "content": "Shown at the bottom of the screen once the main button is scrolled out of view." }
+  ],
+  "presets": [{ "name": "ANON sticky add to cart" }]
+}
+{% endschema %}

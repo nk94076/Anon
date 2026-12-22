@@ -1,0 +1,20 @@
+{%- assign quote = section.settings.quote -%}
+{%- if product.metafields.custom.quote != blank -%}
+  {%- capture quote -%}{{ product.metafields.custom.quote | metafield_tag }}{%- endcapture -%}
+{%- endif -%}
+{%- if quote != blank -%}
+  <blockquote class="an-pquote">{{ quote }}</blockquote>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ANON product quote",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "richtext", "id": "quote", "label": "Quote", "info": "A product metafield custom.quote replaces this text on that product. Empty quotes are hidden." }
+  ],
+  "presets": [{ "name": "ANON product quote" }]
+}
+{% endschema %}

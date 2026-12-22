@@ -1,0 +1,27 @@
+{% doc %}
+  Merchant image with a built-in theme asset as fallback.
+
+  @param {image} [image] - Image chosen in the editor
+  @param {string} [asset] - Theme asset file used when no image is chosen
+  @param {string} [alt] - Alternative text
+  @param {string} [class] - CSS class
+  @param {string} [sizes] - sizes attribute
+  @param {number} [width] - Intrinsic width of the asset
+  @param {number} [height] - Intrinsic height of the asset
+  @param {boolean} [eager] - Load straight away (above the fold)
+{% enddoc %}
+{%- liquid
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign sizes = sizes | default: '100vw'
+  assign width = width | default: 800
+  assign height = height | default: 1000
+-%}
+{%- if image != blank -%}
+  {%- assign image_alt = image.alt | default: alt -%}
+  {{ image | image_url: width: 2400 | image_tag: loading: loading, sizes: sizes, widths: '360, 540, 720, 1080, 1500, 2000, 2400', alt: image_alt, class: class }}
+{%- elsif asset != blank -%}
+  <img src="{{ asset | asset_url }}" alt="{{ alt | escape }}" width="{{ width }}" height="{{ height }}" loading="{{ loading }}"{% if class %} class="{{ class }}"{% endif %}>
+{%- endif -%}

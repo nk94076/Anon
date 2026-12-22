@@ -1,0 +1,36 @@
+<div class="an-hero{% if section.settings.video != blank %} an-hero--video{% if section.settings.light_text %} an-hero--light{% endif %}{% endif %}">
+  {%- if section.settings.video != blank -%}
+    <div class="an-hero__video">{{ section.settings.video | video_tag: image_size: '1920x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}</div>
+  {%- endif -%}
+  <div class="an-hero__copy{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    {%- if section.settings.text != blank -%}<div class="an-hero__text">{{ section.settings.text }}</div>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="an-btn an-btn--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.video == blank -%}
+    {%- render 'anon-image', image: section.settings.image, asset: section.settings.asset, alt: section.settings.heading, class: 'an-hero__art', sizes: '(min-width: 800px) 52vw, 100vw', width: 1600, height: 832, eager: true -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "ANON hero",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Things you feel later." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Wear nothing. Say everything.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "A cut-out with a transparent background works best." },
+    { "type": "text", "id": "asset", "label": "Built-in image file", "info": "Used when no image is chosen.", "default": "anon-hero-stack.webp" },
+    { "type": "header", "content": "Video" },
+    { "type": "video", "id": "video", "label": "Background video", "info": "Plays silently in place of the image." },
+    { "type": "checkbox", "id": "light_text", "label": "White text on the video", "default": true }
+  ],
+  "presets": [{ "name": "ANON hero" }]
+}
+{% endschema %}

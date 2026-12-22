@@ -1,0 +1,37 @@
+<div class="an-hero an-soon">
+  <div class="an-hero__copy">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}<div class="an-hero__text">{{ section.settings.text }}</div>{%- endif -%}
+    {%- form 'customer', id: 'AnonSoon' -%}
+      <input type="hidden" name="contact[tags]" value="prospect, password page">
+      <div class="an-soon__field">
+        <label class="visually-hidden" for="AnonSoonEmail">{{ 'newsletter.label' | t }}</label>
+        <input id="AnonSoonEmail" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="{{ 'newsletter.label' | t }}" required{% if form.errors %} aria-invalid="true" aria-describedby="AnonSoonMsg"{% endif %}>
+        <button type="submit" class="an-btn">{{ section.settings.button_label | escape }}</button>
+      </div>
+      {%- if form.errors -%}
+        <p id="AnonSoonMsg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+      {%- elsif form.posted_successfully? -%}
+        <p id="AnonSoonMsg" role="status">{{ 'newsletter.success' | t }}</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+  {%- render 'anon-image', image: section.settings.image, asset: section.settings.asset, alt: section.settings.heading, class: 'an-hero__art', sizes: '(min-width: 800px) 52vw, 100vw', width: 1600, height: 832, eager: true -%}
+</div>
+
+{% schema %}
+{
+  "name": "ANON coming soon",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["password"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Coming soon." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Wear nothing. Say everything.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Notify me" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Built-in image file", "info": "Used when no image is chosen.", "default": "anon-hero-stack.webp" }
+  ],
+  "presets": [{ "name": "ANON coming soon" }]
+}
+{% endschema %}

@@ -1,0 +1,148 @@
+{
+  "sections": {
+    "head": {
+      "type": "anon-page-head",
+      "settings": {
+        "kicker": "About ANON",
+        "heading": "Wear nothing. Say everything.",
+        "text": "<p>ANON is a modern, gender-fluid fragrance house — premium without trying too hard.</p>",
+        "show_content": true
+      }
+    },
+    "philosophy": {
+      "type": "anon-split",
+      "settings": {
+        "heading": "Things someone felt but never said",
+        "text": "<p>We build every scent around fragments, memories and late-night thoughts.</p><p>Inspired by emotional residue, lingering moments, unfinished conversations, and the people who stay in your head long after they leave.</p>",
+        "quote": "“I don’t wear a brand. I wear a feeling.”",
+        "button_label": "",
+        "asset": "anon-loud-4.jpg",
+        "image_fit": "cover",
+        "image_left": true,
+        "align": "left",
+        "background": "white"
+      }
+    },
+    "signature_story": {
+      "type": "anon-split",
+      "settings": {
+        "kicker": "Signature",
+        "heading": "Things you feel later",
+        "text": "<p>Four stories. One feeling each. Loud, Someone, After and Remember.</p>",
+        "button_label": "Shop the collection",
+        "button_link": "/collections/things-you-feel-later",
+        "asset": "anon-group-signature.webp",
+        "image_fit": "contain",
+        "image_left": false,
+        "align": "left",
+        "background": "page"
+      }
+    },
+    "luxury_story": {
+      "type": "anon-split",
+      "settings": {
+        "kicker": "Luxury",
+        "heading": "The Luxury Collection",
+        "text": "<p>A collection built around moments that stay with you longer than they should. Not loud memories. The quiet ones. The ones you replay alone.</p><p>Minimal. Emotional. Intimate.</p>",
+        "button_label": "Shop the collection",
+        "button_link": "/collections/the-luxury-collection",
+        "asset": "anon-group-luxury.webp",
+        "image_fit": "contain",
+        "image_left": true,
+        "align": "left",
+        "background": "white"
+      }
+    },
+    "community": {
+      "type": "anon-community",
+      "blocks": {
+        "b1": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-second-date-2.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b2": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-loud-5.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b3": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-someone-6.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b4": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-after-midnight-3.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b5": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-still-here-4.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b6": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-remember-5.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b7": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-slow-burn-3.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b8": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-after-midnight-4.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {
+        "heading": "Community",
+        "text": "Inspired by the stories of our community. Tag @anon.parfums for a chance to be featured.",
+        "anchor": ""
+      }
+    }
+  },
+  "order": [
+    "head",
+    "philosophy",
+    "signature_story",
+    "luxury_story",
+    "community"
+  ]
+}

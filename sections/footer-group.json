@@ -1,0 +1,48 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "anon-footer",
+      "blocks": {
+        "shop": {
+          "type": "links",
+          "settings": {
+            "heading": "Shop",
+            "links": "<ul><li><a href=\"/collections/all\">Shop all</a></li><li><a href=\"/#signature\">Things You Feel Later</a></li><li><a href=\"/#luxury\">Luxury Collection</a></li><li><a href=\"/#discovery\">Discovery Set</a></li><li><a href=\"/#notes\">Shop by note</a></li></ul>",
+            "pages": "gift-guide, bundle"
+          }
+        },
+        "info": {
+          "type": "links",
+          "settings": {
+            "heading": "Info",
+            "links": "<ul><li><a href=\"/#direction\">Scent direction</a></li><li><a href=\"/#community\">Community</a></li><li><a href=\"/#quiz\">Scent quiz</a></li></ul>",
+            "pages": "about"
+          }
+        },
+        "help": {
+          "type": "links",
+          "settings": {
+            "heading": "Help",
+            "links": "<ul><li><a href=\"/search\">Search</a></li><li><a href=\"/cart\">Your cart</a></li></ul>",
+            "pages": "contact, faq"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "info",
+        "help"
+      ],
+      "settings": {
+        "newsletter": true,
+        "newsletter_heading": "Join the ANON",
+        "payments": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

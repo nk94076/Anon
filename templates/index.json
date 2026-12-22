@@ -1,0 +1,647 @@
+{
+  "sections": {
+    "hero": {
+      "type": "anon-hero",
+      "settings": {
+        "heading": "Things you feel later.",
+        "text": "<p>Wear nothing. Say everything. Four signature fragrances — Loud, Someone, After and Remember — 100 ml, ₹1,199.</p>",
+        "button_label": "Shop now",
+        "button_link": "/#signature",
+        "asset": "anon-hero-stack.webp"
+      }
+    },
+    "signature": {
+      "type": "anon-product-rail",
+      "settings": {
+        "collection": "things-you-feel-later",
+        "heading": "Things You Feel Later",
+        "text": "Four stories. One feeling each.",
+        "limit": 8,
+        "quick_view": true,
+        "anchor": "signature",
+        "samples": "Loud, Someone, After, Remember"
+      }
+    },
+    "still_here": {
+      "type": "anon-split",
+      "settings": {
+        "kicker": "New — the luxury collection",
+        "heading": "Still Here",
+        "text": "<p>Some people disappear from a room and somehow still remain in it. A white shirt on a chair, sunlight on skin, the trace of someone on your sleeve hours later. Eau de Parfum, 100 ml.</p>",
+        "product": "still-here",
+        "add_to_cart": false,
+        "button_label": "Shop now",
+        "asset": "anon-bottle-still-here.webp",
+        "image_fit": "contain",
+        "image_left": true,
+        "align": "center",
+        "background": "white"
+      }
+    },
+    "luxury_banner": {
+      "type": "anon-banner",
+      "settings": {
+        "caption": "<p>The Luxury Collection</p><p>Day &amp; evening · ₹2,499</p>",
+        "asset": "anon-group-luxury.webp"
+      }
+    },
+    "luxury": {
+      "type": "anon-product-rail",
+      "settings": {
+        "collection": "the-luxury-collection",
+        "heading": "The Luxury Collection",
+        "text": "Fragrances that feel less like perfume and more like atmosphere.",
+        "limit": 8,
+        "quick_view": true,
+        "anchor": "luxury",
+        "samples": "Still Here, Second Date, Slow Burn, After Midnight"
+      }
+    },
+    "notes": {
+      "type": "anon-notes",
+      "blocks": {
+        "b1": {
+          "type": "note",
+          "settings": {
+            "title": "Woody",
+            "text": "Loud, Someone, After, Remember, Slow Burn",
+            "link": "/collections/all/woody",
+            "asset": "anon-slow-burn-5.jpg"
+          }
+        },
+        "b2": {
+          "type": "note",
+          "settings": {
+            "title": "Floral",
+            "text": "Loud, Someone, After",
+            "link": "/collections/all/floral",
+            "asset": "anon-second-date-5.jpg"
+          }
+        },
+        "b3": {
+          "type": "note",
+          "settings": {
+            "title": "Fresh",
+            "text": "Loud, After, Remember",
+            "link": "/collections/all/fresh",
+            "asset": "anon-still-here-1.jpg"
+          }
+        },
+        "b4": {
+          "type": "note",
+          "settings": {
+            "title": "Amber",
+            "text": "Someone, After, Remember, Slow Burn",
+            "link": "/collections/all/amber",
+            "asset": "anon-after-4.jpg"
+          }
+        },
+        "b5": {
+          "type": "note",
+          "settings": {
+            "title": "Musk",
+            "text": "Loud, Someone",
+            "link": "/collections/all/musk",
+            "asset": "anon-someone-1.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "heading": "Shop by note",
+        "text": "Woody · Floral · Fresh · Amber · Musk",
+        "anchor": "notes"
+      }
+    },
+    "quiz": {
+      "type": "anon-quiz",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Which notes pull you in?",
+            "style": "buttons"
+          }
+        },
+        "b2": {
+          "type": "answer",
+          "settings": {
+            "text": "Woody",
+            "products": [
+              "slow-burn",
+              "loud",
+              "remember"
+            ]
+          }
+        },
+        "b3": {
+          "type": "answer",
+          "settings": {
+            "text": "Floral",
+            "products": [
+              "loud",
+              "after",
+              "someone"
+            ]
+          }
+        },
+        "b4": {
+          "type": "answer",
+          "settings": {
+            "text": "Fresh",
+            "products": [
+              "remember",
+              "still-here",
+              "loud"
+            ]
+          }
+        },
+        "b5": {
+          "type": "answer",
+          "settings": {
+            "text": "Amber",
+            "products": [
+              "someone",
+              "after",
+              "slow-burn"
+            ]
+          }
+        },
+        "b6": {
+          "type": "answer",
+          "settings": {
+            "text": "Musk",
+            "products": [
+              "someone",
+              "loud"
+            ]
+          }
+        },
+        "b7": {
+          "type": "answer",
+          "settings": {
+            "text": "Smoky",
+            "products": [
+              "after-midnight",
+              "slow-burn",
+              "loud"
+            ]
+          }
+        },
+        "b8": {
+          "type": "question",
+          "settings": {
+            "question": "Where does your night begin?",
+            "style": "photos"
+          }
+        },
+        "b9": {
+          "type": "answer",
+          "settings": {
+            "text": "A rooftop, city lights below",
+            "products": [
+              "loud",
+              "after-midnight"
+            ],
+            "asset": "anon-loud-4.jpg"
+          }
+        },
+        "b10": {
+          "type": "answer",
+          "settings": {
+            "text": "Home, with late replies",
+            "products": [
+              "someone",
+              "still-here"
+            ],
+            "asset": "anon-remember-6.jpg"
+          }
+        },
+        "b11": {
+          "type": "answer",
+          "settings": {
+            "text": "A dim bar, slow music",
+            "products": [
+              "slow-burn",
+              "remember"
+            ],
+            "asset": "anon-remember-2.jpg"
+          }
+        },
+        "b12": {
+          "type": "answer",
+          "settings": {
+            "text": "Coffee that turns into dinner",
+            "products": [
+              "second-date",
+              "after"
+            ],
+            "asset": "anon-second-date-3.jpg"
+          }
+        },
+        "b13": {
+          "type": "question",
+          "settings": {
+            "question": "Pick a moment.",
+            "style": "photos"
+          }
+        },
+        "b14": {
+          "type": "answer",
+          "settings": {
+            "text": "One more drink",
+            "products": [
+              "loud",
+              "remember"
+            ],
+            "asset": "anon-after-midnight-5.jpg"
+          }
+        },
+        "b15": {
+          "type": "answer",
+          "settings": {
+            "text": "Morning light, fresh sheets",
+            "products": [
+              "still-here",
+              "someone"
+            ],
+            "asset": "anon-someone-1.jpg"
+          }
+        },
+        "b16": {
+          "type": "answer",
+          "settings": {
+            "text": "Fingertips brushing by accident",
+            "products": [
+              "slow-burn",
+              "second-date"
+            ],
+            "asset": "anon-slow-burn-4.jpg"
+          }
+        },
+        "b17": {
+          "type": "answer",
+          "settings": {
+            "text": "After the last text",
+            "products": [
+              "after",
+              "after-midnight"
+            ],
+            "asset": "anon-someone-3.jpg"
+          }
+        },
+        "b18": {
+          "type": "question",
+          "settings": {
+            "question": "What do you want people to feel?",
+            "style": "list"
+          }
+        },
+        "b19": {
+          "type": "answer",
+          "settings": {
+            "text": "They can’t look away",
+            "products": [
+              "loud",
+              "slow-burn"
+            ]
+          }
+        },
+        "b20": {
+          "type": "answer",
+          "settings": {
+            "text": "They know you from somewhere",
+            "products": [
+              "someone",
+              "second-date"
+            ]
+          }
+        },
+        "b21": {
+          "type": "answer",
+          "settings": {
+            "text": "They miss you when you leave",
+            "products": [
+              "after",
+              "still-here"
+            ]
+          }
+        },
+        "b22": {
+          "type": "answer",
+          "settings": {
+            "text": "They’ll replay tonight later",
+            "products": [
+              "remember",
+              "after-midnight"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19",
+        "b20",
+        "b21",
+        "b22"
+      ],
+      "settings": {
+        "heading": "Find your signature scent",
+        "button_label": "Take the scent quiz",
+        "email_step": true,
+        "limit": 5,
+        "anchor": "quiz"
+      }
+    },
+    "direction": {
+      "type": "anon-scent-direction",
+      "blocks": {
+        "b1": {
+          "type": "scent",
+          "settings": {
+            "product": "loud",
+            "title": "Loud",
+            "line": "Loud without saying a word.",
+            "top": "Litchi, Rhubarb, Bergamot",
+            "middle": "Turkish Rose, Musk, Vanilla",
+            "base": "Cashmere, Incense, Cedar, Vetiver",
+            "asset": "anon-loud-2.jpg"
+          }
+        },
+        "b2": {
+          "type": "scent",
+          "settings": {
+            "product": "someone",
+            "title": "Someone",
+            "line": "Feels familiar. Every time.",
+            "top": "Plum, Apple, Licorice, Cumin, Pink Pepper",
+            "middle": "Labdanum, Amber, Patchouli, Ylang Ylang",
+            "base": "Tobacco, Honey, Vanilla, Sandalwood, Musk, Cashmere Wood",
+            "asset": "anon-someone-2.jpg"
+          }
+        },
+        "b3": {
+          "type": "scent",
+          "settings": {
+            "product": "after",
+            "title": "After",
+            "line": "Stays after you leave.",
+            "top": "Cinnamon, Nutmeg, Bergamot",
+            "middle": "Dates, Praline, Tuberose",
+            "base": "Vanilla, Tonka Bean, Amberwood, Myrrh, Benzoin, Agarwood",
+            "asset": "anon-after-2.jpg"
+          }
+        },
+        "b4": {
+          "type": "scent",
+          "settings": {
+            "product": "remember",
+            "title": "Remember",
+            "line": "You won’t remember the name. You’ll remember the room.",
+            "top": "Calabrian Bergamot, Pepper",
+            "middle": "Sichuan Pepper, Lavender, Pink Pepper, Vetiver, Patchouli, Geranium, Elemi",
+            "base": "Amber, Cedar, Labdanum",
+            "asset": "anon-remember-2.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Scent direction",
+        "text": "Top, middle and base notes of the signature four.",
+        "anchor": "direction"
+      }
+    },
+    "discovery": {
+      "type": "anon-split",
+      "settings": {
+        "kicker": "Try before you choose",
+        "heading": "The Discovery Set",
+        "text": "<p>All eight ANON fragrances in 2 ml vials — live with them, then pick the one people keep asking about.</p><ul><li>Things You Feel Later — Loud, Someone, After, Remember</li><li>The Luxury Collection — Still Here, Second Date, Slow Burn, After Midnight</li></ul>",
+        "product": "the-discovery-set",
+        "add_to_cart": true,
+        "button_label": "Shop all",
+        "asset": "anon-group-signature.webp",
+        "asset_2": "anon-group-luxury.webp",
+        "image_fit": "contain",
+        "image_left": false,
+        "align": "center",
+        "background": "white",
+        "anchor": "discovery"
+      }
+    },
+    "community": {
+      "type": "anon-community",
+      "blocks": {
+        "b1": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-second-date-2.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b2": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-loud-5.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b3": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-someone-6.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b4": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-after-midnight-3.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b5": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-still-here-4.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b6": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-remember-5.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b7": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-slow-burn-3.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b8": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-after-midnight-4.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {
+        "heading": "Community",
+        "text": "Inspired by the stories of our community. Tag @anon.parfums for a chance to be featured.",
+        "anchor": "community"
+      }
+    },
+    "reviews": {
+      "type": "anon-reviews",
+      "blocks": {
+        "b1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Paste a real customer review here.",
+            "author": "Customer name"
+          }
+        },
+        "b2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Paste a real customer review here.",
+            "author": "Customer name"
+          }
+        },
+        "b3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Paste a real customer review here.",
+            "author": "Customer name"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "What they’re saying"
+      },
+      "disabled": true
+    },
+    "about": {
+      "type": "anon-split",
+      "settings": {
+        "heading": "Wear nothing. Say everything.",
+        "text": "<p>ANON is a modern, gender-fluid fragrance house — premium without trying too hard. We build every scent around fragments, memories and late-night thoughts: things someone felt but never said.</p>",
+        "quote": "“I don’t wear a brand. I wear a feeling.”",
+        "text_2": "<p>You don’t need a personality. Your scent is your personality.</p>",
+        "button_label": "Shop all",
+        "button_link": "/collections/all",
+        "asset": "anon-loud-4.jpg",
+        "image_fit": "cover",
+        "image_left": false,
+        "align": "left",
+        "background": "page",
+        "anchor": "about"
+      }
+    },
+    "videos": {
+      "type": "anon-videos",
+      "blocks": {
+        "b1": {
+          "type": "video",
+          "settings": {}
+        },
+        "b2": {
+          "type": "video",
+          "settings": {}
+        },
+        "b3": {
+          "type": "video",
+          "settings": {}
+        },
+        "b4": {
+          "type": "video",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "heading": "Watch and shop",
+        "text": "See the scents in motion."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "signature",
+    "still_here",
+    "luxury_banner",
+    "luxury",
+    "notes",
+    "quiz",
+    "direction",
+    "discovery",
+    "community",
+    "videos",
+    "reviews",
+    "about"
+  ]
+}

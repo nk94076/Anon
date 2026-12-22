@@ -1,0 +1,98 @@
+{% doc %}
+  ANON product card with hover image, quick view and add to cart.
+
+  @param {product} product - Product to show
+  @param {string} section_id - Section ID used to keep element IDs unique
+  @param {boolean} [quick_view] - Show the quick view button
+{% enddoc %}
+{%- liquid
+  assign bundled = 'loud,someone,after,remember,still-here,second-date,slow-burn,after-midnight' | split: ','
+  assign uid = section_id | append: '-' | append: product.id
+  assign variant = product.selected_or_first_available_variant
+  assign badge = ''
+  assign notes = ''
+  for tag in product.tags
+    if tag contains 'badge:'
+      assign badge = tag | remove_first: 'badge:' | strip
+    elsif tag contains 'note:'
+      assign note = tag | remove_first: 'note:' | strip
+      if notes != ''
+        assign notes = notes | append: ' / '
+      endif
+      assign notes = notes | append: note
+    endif
+  endfor
+  assign price_varies = product.price_varies
+-%}
+<article class="an-card">
+  <div class="an-card__media">
+    <a href="{{ product.url }}" class="an-card__link" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_image != blank -%}
+        {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 1000px) 25vw, 72vw', widths: '240, 360, 540, 720, 900', class: 'an-card__img an-card__img--main', alt: product.featured_image.alt }}
+        {%- if product.images[1] != blank -%}
+          {{ product.images[1] | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 1000px) 25vw, 72vw', widths: '240, 360, 540, 720, 900', class: 'an-card__img an-card__img--hover', alt: product.images[1].alt }}
+        {%- endif -%}
+      {%- elsif bundled contains product.handle -%}
+        {%- assign main_asset = 'anon-bottle-' | append: product.handle | append: '.webp' -%}
+        {%- assign hover_asset = 'anon-' | append: product.handle | append: '-1.jpg' -%}
+        {%- render 'anon-image', asset: main_asset, alt: product.title, class: 'an-card__img an-card__img--main' -%}
+        {%- render 'anon-image', asset: hover_asset, alt: '', class: 'an-card__img an-card__img--hover' -%}
+      {%- else -%}
+        {{ 'product-apparel-2' | placeholder_svg_tag: 'an-card__img placeholder-svg' }}
+      {%- endif -%}
+    </a>
+    {%- if product.available == false -%}
+      <span class="an-card__badge">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif product.compare_at_price > product.price -%}
+      {%- assign off = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+      <span class="an-card__badge">Save {{ off }}%</span>
+    {%- elsif badge != '' -%}
+      <span class="an-card__badge">{{ badge | escape }}</span>
+    {%- endif -%}
+    {%- if quick_view -%}
+      <modal-opener class="an-card__quick no-js-hidden" data-modal="#QuickAdd-{{ uid }}">
+        <button type="button" aria-haspopup="dialog" aria-label="Quick view: {{ product.title | escape }}" data-product-url="{{ product.url }}">
+          Quick view
+          {%- render 'loading-spinner' -%}
+        </button>
+      </modal-opener>
+      <quick-add-modal id="QuickAdd-{{ uid }}" class="quick-add-modal">
+        <div role="dialog" aria-label="{{ product.title | escape }}" aria-modal="true" class="quick-add-modal__content global-settings-popup" tabindex="-1">
+          <button id="ModalClose-{{ uid }}" type="button" class="quick-add-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">
+            {{- 'icon-close.svg' | inline_asset_content -}}
+          </button>
+          <div id="QuickAddInfo-{{ uid }}" class="quick-add-modal__content-info"></div>
+        </div>
+      </quick-add-modal>
+    {%- endif -%}
+  </div>
+  <h3 class="an-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+  {%- if product.metafields.reviews.rating.value != blank -%}
+    {%- assign rating = product.metafields.reviews.rating.value.rating | round: 1 -%}
+    <p class="an-card__rating" role="img" aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: rating, rating_max: product.metafields.reviews.rating.value.scale_max }}">★ {{ rating }} ({{ product.metafields.reviews.rating_count }})</p>
+  {%- endif -%}
+  {%- if notes != '' -%}<p class="an-card__notes">{{ notes | escape }}</p>{%- endif -%}
+  <p class="an-card__price">
+    {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s> {% endif -%}
+    {%- if price_varies -%}{{ 'products.product.price.from_price_html' | t: price: product.price | money }}{%- else -%}{{ product.price | money }}{%- endif -%}
+    {%- unless variant.title contains 'Default' or product.variants_count > 1 %} · {{ variant.title }}{% endunless -%}
+  </p>
+  {%- if product.variants_count > 1 -%}
+    <a class="an-btn an-btn--sm" href="{{ product.url }}">{{ 'products.product.choose_options' | t }}</a>
+  {%- else -%}
+    {%- assign form_id = 'anon-add-' | append: uid -%}
+    <product-form class="an-card__form" data-section-id="{{ section_id }}">
+      {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id"{% unless variant.available %} disabled{% endunless %}>
+        <button type="submit" name="add" class="an-btn an-btn--sm" data-sold-out-message="true"{% unless variant.available %} disabled{% endunless %}>
+          <span>
+            {%- if variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </span>
+          <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+          {%- render 'loading-spinner' -%}
+        </button>
+        <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+      {%- endform -%}
+    </product-form>
+  {%- endif -%}
+</article>

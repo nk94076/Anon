@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "head": {
+      "type": "anon-page-head",
+      "settings": {
+        "kicker": "Help",
+        "heading": "",
+        "text": "<p>Questions about an order or a scent? Write to us.</p>",
+        "show_content": true
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "head",
+    "form"
+  ]
+}

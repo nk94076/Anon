@@ -1,0 +1,123 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "show_line_separator": false,
+        "show_social": false,
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      },
+      "blocks": {
+        "announcement-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free shipping on orders ₹1,499+",
+            "link": ""
+          }
+        },
+        "announcement-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "New: The Luxury Collection — ₹2,499",
+            "link": "/#luxury"
+          }
+        },
+        "announcement-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Things You Feel Later — ₹1,199",
+            "link": "/#signature"
+          }
+        }
+      },
+      "block_order": [
+        "announcement-0",
+        "announcement-1",
+        "announcement-2"
+      ]
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "logo_position": "middle-center",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 8,
+        "padding_bottom": 8
+      },
+      "blocks": {
+        "shop": {
+          "type": "menu_item",
+          "settings": {
+            "title": "Shop",
+            "link": "/collections/all",
+            "heading_1": "Shop all",
+            "heading_link_1": "/collections/all",
+            "links_1": "<ul><li><a href=\"/collections/things-you-feel-later\">Things You Feel Later</a></li><li><a href=\"/collections/the-luxury-collection\">The Luxury Collection</a> (new)</li><li><a href=\"/#discovery\">Discovery Set</a></li><li><a href=\"/pages/bundle\">Build your own set</a></li></ul>",
+            "heading_2": "Shop by scent",
+            "links_2": "<ul><li><a href=\"/products/loud\">Loud</a></li><li><a href=\"/products/someone\">Someone</a></li><li><a href=\"/products/after\">After</a></li><li><a href=\"/products/remember\">Remember</a></li><li><a href=\"/products/still-here\">Still Here</a></li><li><a href=\"/products/second-date\">Second Date</a></li><li><a href=\"/products/slow-burn\">Slow Burn</a> (new)</li><li><a href=\"/products/after-midnight\">After Midnight</a> (new)</li></ul>",
+            "heading_3": "Shop by notes",
+            "links_3": "<ul><li><a href=\"/collections/all/woody\">Woody</a></li><li><a href=\"/collections/all/floral\">Floral</a></li><li><a href=\"/collections/all/fresh\">Fresh</a></li><li><a href=\"/collections/all/amber\">Amber</a></li><li><a href=\"/collections/all/musk\">Musk</a></li></ul>",
+            "heading_4": "Shop by moment",
+            "links_4": "<ul><li><a href=\"/collections/all/day\">Day</a></li><li><a href=\"/collections/all/evening\">Evening</a></li></ul>",
+            "asset": "anon-spray.jpg",
+            "image_text": "Find your scent",
+            "image_link": "/#quiz"
+          }
+        },
+        "gifts": {
+          "type": "menu_item",
+          "settings": {
+            "title": "Gifts",
+            "heading_1": "Gifts",
+            "links_1": "<ul><li><a href=\"/pages/gift-guide\">Gift guide</a></li><li><a href=\"/pages/bundle\">Build your own set</a></li><li><a href=\"/#discovery\">Discovery Set</a></li></ul>",
+            "heading_2": "By budget",
+            "links_2": "<ul><li><a href=\"/collections/all?filter.v.price.lte=1500\">Under ₹1,500</a></li><li><a href=\"/collections/all?filter.v.price.lte=2500\">Under ₹2,500</a></li></ul>"
+          }
+        },
+        "about": {
+          "type": "menu_item",
+          "settings": {
+            "title": "About",
+            "heading_1": "ANON",
+            "links_1": "<ul><li><a href=\"/#about\">Our story</a></li><li><a href=\"/pages/about\">About us</a></li><li><a href=\"/pages/our-impact\">Our impact</a></li><li><a href=\"/#direction\">Scent direction</a></li><li><a href=\"/#community\">Community</a></li></ul>",
+            "heading_2": "Help",
+            "links_2": "<ul><li><a href=\"/pages/faq\">FAQ</a></li><li><a href=\"/pages/contact\">Contact</a></li></ul>"
+          }
+        },
+        "quiz": {
+          "type": "menu_item",
+          "settings": {
+            "title": "Scent quiz",
+            "link": "/pages/quiz",
+            "fallback": "/#quiz"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "gifts",
+        "about",
+        "quiz"
+      ]
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

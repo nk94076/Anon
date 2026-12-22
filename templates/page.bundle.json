@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "head": {
+      "type": "anon-page-head",
+      "settings": {
+        "kicker": "Sets",
+        "heading": "Build your own set",
+        "text": "<p>Pick two or three scents and add them to your cart together.</p>",
+        "show_content": true
+      }
+    },
+    "bundle": {
+      "type": "anon-bundle",
+      "blocks": {
+        "b1": {
+          "type": "tier",
+          "settings": {
+            "label": "2 item set",
+            "quantity": 2
+          }
+        },
+        "b2": {
+          "type": "tier",
+          "settings": {
+            "label": "3 item set",
+            "quantity": 3
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "heading": "Your set",
+        "collection": "all",
+        "limit": 24
+      }
+    }
+  },
+  "order": [
+    "head",
+    "bundle"
+  ]
+}

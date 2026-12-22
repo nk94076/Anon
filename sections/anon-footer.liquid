@@ -1,0 +1,96 @@
+{{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
+<footer class="an-foot">
+  <div class="an-wrap">
+    <div class="an-foot__grid">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <h2>{{ block.settings.heading | escape }}</h2>
+          {%- if block.settings.menu != blank and block.settings.menu.links.size > 0 -%}
+            <ul>
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <div class="an-foot__links">{{ block.settings.links }}</div>
+            {%- assign handles = block.settings.pages | split: ',' -%}
+            {%- if handles.size > 0 -%}
+              <ul>
+                {%- for item in handles -%}
+                  {%- assign handle = item | strip -%}
+                  {%- if pages[handle] != blank -%}<li><a href="{{ pages[handle].url }}">{{ pages[handle].title | escape }}</a></li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      <div class="an-foot__logo">
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+          {%- render 'anon-image', image: section.settings.logo, asset: 'anon-logo-white.png', alt: shop.name, width: 700, height: 191, sizes: '300px' -%}
+        </a>
+      </div>
+    </div>
+    <div class="an-foot__join">
+      {%- if section.settings.newsletter -%}
+        <div>
+          <h2>{{ section.settings.newsletter_heading | escape }}</h2>
+          {%- form 'customer', id: 'AnonNewsletter' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="an-foot__field">
+              <label class="visually-hidden" for="AnonNewsletterEmail">{{ 'newsletter.label' | t }}</label>
+              <input id="AnonNewsletterEmail" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="{{ 'newsletter.label' | t }}" required{% if form.errors %} aria-invalid="true" aria-describedby="AnonNewsletterMsg"{% endif %}>
+              <button type="submit" aria-label="{{ 'newsletter.button_label' | t }}">→</button>
+            </div>
+            {%- if form.errors -%}
+              <p id="AnonNewsletterMsg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- elsif form.posted_successfully? -%}
+              <p id="AnonNewsletterMsg" role="status">{{ 'newsletter.success' | t }}</p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+      {%- render 'social-icons', class: 'an-foot__social' -%}
+    </div>
+    {%- if section.settings.payments -%}
+      <ul class="list list-payment an-foot__pay" role="list">
+        {%- for type in shop.enabled_payment_types -%}
+          <li class="list-payment__item">{{ type | payment_type_svg_tag: class: 'icon icon--full-color' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <div class="an-foot__legal">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+      {%- for policy in shop.policies -%}
+        {%- if policy != blank -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}
+      {%- endfor -%}
+      <span>{{ powered_by_link }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "ANON footer",
+  "class": "section",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty for the built-in white ANON logo." },
+    { "type": "checkbox", "id": "newsletter", "label": "Show newsletter signup", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Join the ANON" },
+    { "type": "checkbox", "id": "payments", "label": "Show payment icons", "default": true },
+    { "type": "paragraph", "content": "Social links come from Theme settings > Social media. Policy links come from Settings > Policies." }
+  ],
+  "blocks": [
+    { "type": "links", "name": "Link column", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "info": "When empty, the links below are shown." },
+      { "type": "richtext", "id": "links", "label": "Links" },
+      { "type": "text", "id": "pages", "label": "Pages to link", "info": "Page handles, separated by commas. Only pages that exist are shown." }
+    ] }
+  ],
+  "presets": [{ "name": "ANON footer" }]
+}
+{% endschema %}

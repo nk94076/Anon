@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "faq": {
+      "type": "anon-faq",
+      "blocks": {
+        "b1": {
+          "type": "heading",
+          "settings": {
+            "title": "The fragrances"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "How many ANON fragrances are there?",
+            "answer": "<p>Eight. Four in Things You Feel Later (Loud, Someone, After, Remember) and four in The Luxury Collection (Still Here, Second Date, Slow Burn, After Midnight).</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "What size are the bottles?",
+            "answer": "<p>Every ANON perfume comes in a 100 ml bottle.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Are the fragrances for men or women?",
+            "answer": "<p>Both. ANON is a gender-fluid fragrance house.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose a scent?",
+            "answer": "<p>Take the <a href=\"/#quiz\">scent quiz</a>. Three questions match you with a fragrance. You can also <a href=\"/#notes\">shop by note</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "show_policies": false,
+        "contact": false
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "product-grid",
+    "faq"
+  ]
+}

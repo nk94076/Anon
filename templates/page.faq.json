@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "head": {
+      "type": "anon-page-head",
+      "settings": {
+        "kicker": "Help",
+        "heading": "Frequently asked questions",
+        "show_content": true
+      }
+    },
+    "faq": {
+      "type": "anon-faq",
+      "blocks": {
+        "b1": {
+          "type": "heading",
+          "settings": {
+            "title": "The fragrances"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "How many ANON fragrances are there?",
+            "answer": "<p>Eight. Four in Things You Feel Later (Loud, Someone, After, Remember) and four in The Luxury Collection (Still Here, Second Date, Slow Burn, After Midnight).</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "What size are the bottles?",
+            "answer": "<p>Every ANON perfume comes in a 100 ml bottle.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Are the fragrances for men or women?",
+            "answer": "<p>Both. ANON is a gender-fluid fragrance house.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose a scent?",
+            "answer": "<p>Take the <a href=\"/#quiz\">scent quiz</a>. Four questions match you with a fragrance. You can also <a href=\"/#notes\">shop by note</a>.</p>"
+          }
+        },
+        "b6": {
+          "type": "question",
+          "settings": {
+            "question": "What are top, heart and base notes?",
+            "answer": "<p>Top notes are what you smell first. Heart notes appear as the top fades. Base notes are what stays on skin the longest.</p>"
+          }
+        },
+        "b7": {
+          "type": "heading",
+          "settings": {
+            "title": "Orders"
+          }
+        },
+        "b8": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": ""
+          }
+        },
+        "b9": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange an opened bottle?",
+            "answer": ""
+          }
+        },
+        "b10": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {
+        "show_policies": true,
+        "policies_heading": "Shipping, returns and policies",
+        "contact": true,
+        "contact_text": "Still have a question?"
+      }
+    }
+  },
+  "order": [
+    "head",
+    "faq"
+  ]
+}

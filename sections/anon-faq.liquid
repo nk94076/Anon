@@ -1,0 +1,56 @@
+<div class="an-faq">
+  <div class="an-wrap an-wrap--narrow">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'heading' -%}
+          {%- capture pending -%}<h2 {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</h2>{%- endcapture -%}
+        {%- when 'question' -%}
+          {%- if block.settings.answer != blank -%}
+            {{ pending }}
+            {%- assign pending = '' -%}
+            <details class="an-acc" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question | escape }}</summary>
+              <div class="an-acc__body rte">{{ block.settings.answer }}</div>
+            </details>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+    {%- if section.settings.show_policies -%}
+      {%- assign has_policy = false -%}
+      {%- for policy in shop.policies -%}{%- if policy != blank -%}{%- assign has_policy = true -%}{%- endif -%}{%- endfor -%}
+      {%- if has_policy -%}
+        <h2>{{ section.settings.policies_heading | escape }}</h2>
+        {%- for policy in shop.policies -%}
+          {%- if policy != blank -%}
+            <a class="an-faq__policy" href="{{ policy.url }}">{{ policy.title | escape }}<span aria-hidden="true">→</span></a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if section.settings.contact and pages.contact != blank -%}
+      <div class="an-faq__more"><p>{{ section.settings.contact_text | escape }}</p><a class="an-btn" href="{{ pages.contact.url }}">{{ pages.contact.title | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ANON FAQ",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_policies", "label": "Show links to store policies", "info": "Policies come from Settings > Policies.", "default": true },
+    { "type": "text", "id": "policies_heading", "label": "Policies heading", "default": "Shipping, returns and policies" },
+    { "type": "checkbox", "id": "contact", "label": "Show contact button", "info": "Needs a page with the handle contact.", "default": true },
+    { "type": "text", "id": "contact_text", "label": "Contact text", "default": "Still have a question?" }
+  ],
+  "blocks": [
+    { "type": "heading", "name": "Heading", "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "The fragrances" } ] },
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Your question" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "info": "Questions without an answer stay hidden." } ] }
+  ],
+  "presets": [{ "name": "ANON FAQ", "blocks": [{ "type": "heading" }, { "type": "question" }] }]
+}
+{% endschema %}

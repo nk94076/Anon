@@ -1,0 +1,41 @@
+<div class="an-comm"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="an-head{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
+  </div>
+  <anon-strip class="an-strip" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">
+    {%- for block in section.blocks -%}
+      {%- assign link = block.settings.link | default: section.settings.profile_link -%}
+      {%- if link != blank -%}<a href="{{ link }}" class="an-post" {{ block.shopify_attributes }}>{%- else -%}<div class="an-post" {{ block.shopify_attributes }}>{%- endif -%}
+        {%- render 'anon-image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.alt, sizes: '320px' -%}
+        {%- if block.settings.label != blank -%}<span>{{ block.settings.label | escape }}</span>{%- endif -%}
+      {%- if link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+    {%- endfor -%}
+  </anon-strip>
+</div>
+
+{% schema %}
+{
+  "name": "ANON community",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Community" },
+    { "type": "text", "id": "text", "label": "Subheading" },
+    { "type": "url", "id": "profile_link", "label": "Instagram profile link", "info": "Used for photos without their own link." },
+    { "type": "text", "id": "anchor", "label": "Link anchor" }
+  ],
+  "blocks": [
+    { "type": "post", "name": "Photo", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "asset", "label": "Built-in image file" },
+      { "type": "text", "id": "alt", "label": "Image description", "default": "Community photo" },
+      { "type": "text", "id": "label", "label": "Label" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [{ "name": "ANON community", "blocks": [{ "type": "post" }, { "type": "post" }, { "type": "post" }] }]
+}
+{% endschema %}

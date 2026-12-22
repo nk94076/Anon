@@ -1,0 +1,71 @@
+{% doc %}
+  Desktop mega menu built from the "Menu item" blocks of the header.
+
+  @param {object} [section] - Header section, supplied implicitly
+
+  @example
+  {% render 'anon-menu' %}
+{% enddoc %}
+<nav class="header__inline-menu an-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {%- for block in section.blocks -%}
+      {%- if block.type != 'menu_item' -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign b = block.settings
+        assign url = b.link | default: routes.all_products_collection_url
+        if url contains '/pages/'
+          assign handle = url | split: '/pages/' | last
+          if pages[handle] == blank
+            if b.fallback == blank
+              continue
+            endif
+            assign url = b.fallback
+          endif
+        endif
+      -%}
+      <li {{ block.shopify_attributes }}>
+        {%- if b.links_1 != blank or b.links_2 != blank or b.links_3 != blank or b.links_4 != blank -%}
+          <header-menu>
+            <details id="Details-AnonMenu-{{ block.id }}" class="mega-menu">
+              <summary class="header__menu-item list-menu__item link focus-inset">
+                <span>{{ b.title | escape }}</span>
+                {%- if b.badge -%}<span class="an-new">New</span>{%- endif -%}
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </summary>
+              <div class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup" tabindex="-1">
+                <div class="an-menu__grid page-width">
+                  {%- for n in (1..4) -%}
+                    {%- liquid
+                      assign heading_key = 'heading_' | append: n
+                      assign url_key = 'heading_link_' | append: n
+                      assign links_key = 'links_' | append: n
+                      if b[links_key] == blank
+                        continue
+                      endif
+                    -%}
+                    <div>
+                      {%- if b[heading_key] != blank -%}
+                        <p class="an-menu__head">
+                          {%- if b[url_key] != blank -%}<a href="{{ b[url_key] }}">{{ b[heading_key] | escape }}</a>{%- else -%}{{ b[heading_key] | escape }}{%- endif -%}
+                        </p>
+                      {%- endif -%}
+                      <ul class="list-unstyled" role="list">{%- render 'anon-menu-links', links: b[links_key], link_class: 'an-menu__link' -%}</ul>
+                    </div>
+                  {%- endfor -%}
+                  {%- if b.image != blank or b.asset != blank -%}
+                    <a href="{{ b.image_link | default: url }}" class="an-menu__promo">
+                      {%- render 'anon-image', image: b.image, asset: b.asset, alt: b.image_text, sizes: '300px' -%}
+                      {%- if b.image_text != blank -%}<span>{{ b.image_text | escape }}</span>{%- endif -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            </details>
+          </header-menu>
+        {%- else -%}
+          <a href="{{ url }}" class="header__menu-item list-menu__item link link--text focus-inset"><span>{{ b.title | escape }}</span>{%- if b.badge -%}<span class="an-new">New</span>{%- endif -%}</a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

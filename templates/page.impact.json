@@ -1,0 +1,100 @@
+{
+  "sections": {
+    "head": {
+      "type": "anon-page-head",
+      "settings": {
+        "kicker": "About ANON",
+        "heading": "",
+        "show_content": true
+      }
+    },
+    "community": {
+      "type": "anon-community",
+      "blocks": {
+        "b1": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-second-date-2.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b2": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-loud-5.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b3": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-someone-6.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b4": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-after-midnight-3.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b5": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-still-here-4.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b6": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-remember-5.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b7": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-slow-burn-3.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        },
+        "b8": {
+          "type": "post",
+          "settings": {
+            "asset": "anon-after-midnight-4.jpg",
+            "alt": "Community photo",
+            "label": "@anon.parfums"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
+      ],
+      "settings": {
+        "heading": "Community",
+        "text": "Inspired by the stories of our community. Tag @anon.parfums for a chance to be featured.",
+        "anchor": ""
+      }
+    }
+  },
+  "order": [
+    "head",
+    "community"
+  ]
+}

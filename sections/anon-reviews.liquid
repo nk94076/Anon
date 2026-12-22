@@ -1,0 +1,37 @@
+<div class="an-rev">
+  <div class="an-wrap">
+    <div class="an-head{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"><h2>{{ section.settings.heading | escape }}</h2></div>
+    <div class="an-rev__grid">
+      {%- for block in section.blocks -%}
+        <figure class="an-rev__card" {{ block.shopify_attributes }}>
+          <span class="an-rev__stars" role="img" aria-label="{{ block.settings.stars }} out of 5 stars">{%- for i in (1..block.settings.stars) -%}★{%- endfor -%}</span>
+          <blockquote>{{ block.settings.quote | escape }}</blockquote>
+          <figcaption><span>{{ block.settings.author | escape }}</span>{%- if block.settings.product != blank -%}<a href="{{ block.settings.product.url }}">{{ block.settings.product.title | escape }}</a>{%- endif -%}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "ANON reviews",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 9,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What they’re saying" },
+    { "type": "paragraph", "content": "Add only real customer reviews." }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Review", "settings": [
+      { "type": "range", "id": "stars", "min": 1, "max": 5, "step": 1, "label": "Stars", "default": 5 },
+      { "type": "textarea", "id": "quote", "label": "Review", "default": "Paste a real customer review here." },
+      { "type": "text", "id": "author", "label": "Customer name", "default": "Customer name" },
+      { "type": "product", "id": "product", "label": "Product" }
+    ] }
+  ],
+  "presets": [{ "name": "ANON reviews", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

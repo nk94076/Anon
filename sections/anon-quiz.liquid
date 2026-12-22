@@ -1,0 +1,251 @@
+{%- liquid
+  assign s = section.settings
+  assign seen = ','
+  assign bundled = 'loud,someone,after,remember,still-here,second-date,slow-burn,after-midnight' | split: ','
+  assign questions = section.blocks | where: 'type', 'question'
+  assign quiz_page = pages['quiz']
+  assign link_out = false
+  if s.open == false and s.use_page and quiz_page != blank
+    assign link_out = true
+  endif
+-%}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<anon-quiz class="an-quiz{% if s.open %} an-quiz--page{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %} data-key="anon-quiz" data-limit="{{ s.limit }}"{% if s.open %} data-open{% endif %}>
+  {%- unless s.open -%}
+    <h2>{{ s.heading | escape }}</h2>
+    {%- if link_out -%}
+      <a class="an-btn an-btn--lg" href="{{ quiz_page.url }}">{{ s.button_label | escape }}</a>
+    {%- else -%}
+      <button type="button" class="an-btn an-btn--lg" data-toggle aria-haspopup="dialog">{{ s.button_label | escape }}</button>
+    {%- endif -%}
+  {%- endunless -%}
+  {%- unless link_out -%}
+    <div class="an-quiz__panel" data-panel tabindex="-1"{% unless s.open %} role="dialog" aria-modal="true" aria-label="{{ s.heading | escape }}" hidden{% endunless %}>
+      {%- unless s.open -%}
+        <button type="button" class="an-quiz__close" data-close aria-label="{{ 'accessibility.close' | t }}">{{- 'icon-close.svg' | inline_asset_content -}}</button>
+      {%- endunless -%}
+
+      {%- if s.open -%}
+        <div class="an-quiz__screen an-quiz__screen--intro" data-screen="intro">
+          <div class="an-quiz__bg">{%- render 'anon-image', image: s.intro_image, asset: s.intro_asset, alt: '', sizes: '100vw', eager: true -%}</div>
+          <div class="an-quiz__in">
+            <h1 class="an-quiz__title" tabindex="-1">{{ s.heading | escape }}</h1>
+            {%- if s.intro_text != blank -%}<p>{{ s.intro_text | escape }}</p>{%- endif -%}
+            <button type="button" class="an-btn an-btn--lg" data-start>{{ s.button_label | escape }}</button>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- for question in questions -%}
+        {%- assign q = question.settings -%}
+        {%- assign inside = false -%}
+        <div class="an-quiz__screen" data-screen="step"{% if s.open or forloop.first == false %} hidden{% endif %} {{ question.shopify_attributes }}>
+          {%- if q.background != blank -%}<div class="an-quiz__bg an-quiz__bg--soft">{%- render 'anon-image', image: q.background, alt: '', sizes: '100vw' -%}</div>{%- endif -%}
+          <div class="an-quiz__in">
+            <p class="an-kicker">Question {{ forloop.index }} of {{ forloop.length }}</p>
+            <div class="an-quiz__bar"><span style="width: {{ forloop.index | times: 100 | divided_by: forloop.length }}%"></span></div>
+            <h2 class="an-quiz__title" tabindex="-1">{{ q.question | escape }}</h2>
+            <div class="an-quiz__opts an-quiz__opts--{{ q.style }}">
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  if block.type == 'question'
+                    assign inside = false
+                    if block.id == question.id
+                      assign inside = true
+                    endif
+                  endif
+                  if inside == false or block.type != 'answer'
+                    continue
+                  endif
+                  assign b = block.settings
+                -%}
+                {%- capture handles -%}{%- for item in b.products -%}{{ item.handle }}{% unless forloop.last %},{% endunless %}{%- endfor -%}{%- endcapture -%}
+                <button type="button" data-answer="{{ handles }}" {{ block.shopify_attributes }}>
+                  {%- if q.style == 'photos' -%}<span class="an-quiz__pic">{%- render 'anon-image', image: b.image, asset: b.asset, alt: '', sizes: '(min-width: 750px) 260px, 45vw' -%}</span>{%- endif -%}
+                  <span class="an-quiz__label">{{ b.text | escape }}</span>
+                </button>
+              {%- endfor -%}
+            </div>
+            <button type="button" class="an-link" data-back>← Back</button>
+          </div>
+        </div>
+      {%- endfor -%}
+
+      {%- if s.email_step -%}
+        {%- assign email_id = 'AnonQuizEmail-' | append: section.id -%}
+        <div class="an-quiz__screen" data-screen="email" hidden>
+          <div class="an-quiz__in an-quiz__in--narrow">
+            <h2 class="an-quiz__title" tabindex="-1">{{ s.email_heading | escape }}</h2>
+            {%- if s.email_text != blank -%}<p>{{ s.email_text | escape }}</p>{%- endif -%}
+            {%- form 'customer', id: email_id, class: 'an-quiz__form' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter, scent-quiz" data-tags>
+              <label class="visually-hidden" for="{{ email_id }}-field">{{ 'newsletter.label' | t }}</label>
+              <input id="{{ email_id }}-field" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="{{ 'newsletter.label' | t }}" required>
+              <label class="an-quiz__agree"><input type="checkbox" required><span>{{ s.email_consent | escape }}</span></label>
+              {%- if form.errors -%}
+                <p role="alert" data-form-error>{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+              {%- endif -%}
+              <button type="submit" class="an-btn an-btn--lg">{{ s.email_button | escape }}</button>
+            {%- endform -%}
+            <button type="button" class="an-link" data-skip>{{ s.email_skip | escape }}</button>
+            <button type="button" class="an-link" data-back>← Back</button>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="an-quiz__screen an-quiz__screen--results" data-screen="results" hidden>
+        <div class="an-quiz__in an-quiz__in--wide">
+          <button type="button" class="an-link" data-restart>← {{ s.restart_label | escape }}</button>
+          <h2 class="an-quiz__title" tabindex="-1">{{ s.result_heading | escape }}</h2>
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'answer' -%}{%- continue -%}{%- endif -%}
+            {%- for match in block.settings.products -%}
+              {%- assign key = ',' | append: match.handle | append: ',' -%}
+              {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+              {%- assign seen = seen | append: match.handle | append: ',' -%}
+              {%- assign variant = match.selected_or_first_available_variant -%}
+              <div class="an-quiz__result" data-result="{{ match.handle }}" hidden>
+                <a href="{{ match.url }}" class="an-quiz__shot" tabindex="-1" aria-hidden="true">
+                  {%- if match.featured_image != blank -%}
+                    {%- render 'anon-image', image: match.featured_image, alt: match.title, sizes: '(min-width: 750px) 460px, 90vw' -%}
+                  {%- elsif bundled contains match.handle -%}
+                    {%- assign shot = 'anon-bottle-' | append: match.handle | append: '.webp' -%}
+                    {%- render 'anon-image', asset: shot, alt: match.title -%}
+                  {%- endif -%}
+                </a>
+                <div>
+                  <h3 tabindex="-1"><a href="{{ match.url }}">{{ match.title | escape }}</a></h3>
+                  <p>{{ match.description | split: '<table' | first | replace: '</p>', ' ' | strip_html | truncatewords: 40 }}</p>
+                  {%- if s.show_notes -%}
+                    {%- capture notes -%}
+                      {%- for tag in match.tags -%}
+                        {%- if tag contains 'note:' -%}
+                          {%- assign note = tag | remove_first: 'note:' | strip -%}
+                          {%- assign note_key = note | downcase -%}
+                          <li>
+                            {%- for item in section.blocks -%}
+                              {%- assign item_key = item.settings.name | downcase | strip -%}
+                              {%- if item.type == 'note' and item_key == note_key and item.settings.image != blank -%}
+                                {{ item.settings.image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '', width: 80, height: 80 }}
+                              {%- endif -%}
+                            {%- endfor -%}
+                            <span>{{ note | escape }}</span>
+                          </li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endcapture -%}
+                    {%- if notes contains '<li>' -%}
+                      <p class="an-kicker">{{ s.notes_heading | escape }}</p>
+                      <ul class="an-quiz__notes" role="list">{{ notes }}</ul>
+                    {%- endif -%}
+                  {%- endif -%}
+                  {%- assign form_id = 'anon-quiz-' | append: section.id | append: '-' | append: match.id -%}
+                  <product-form data-section-id="{{ section.id }}">
+                    {%- form 'product', match, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                      {%- if match.variants_count > 1 -%}
+                        <label class="visually-hidden" for="{{ form_id }}-size">{{ match.options | join: ' / ' | escape }}</label>
+                        <select class="an-select" name="id" id="{{ form_id }}-size">
+                          {%- for option in match.variants -%}
+                            <option value="{{ option.id }}"{% if option.id == variant.id %} selected{% endif %}{% unless option.available %} disabled{% endunless %}>{{ option.title | escape }} — {{ option.price | money | strip_html }}</option>
+                          {%- endfor -%}
+                        </select>
+                      {%- else -%}
+                        <input type="hidden" name="id" value="{{ variant.id }}" class="product-variant-id"{% unless variant.available %} disabled{% endunless %}>
+                      {%- endif -%}
+                      <button type="submit" name="add" class="an-btn an-btn--lg"{% unless variant.available %} disabled{% endunless %}>
+                        <span>{%- if variant.available -%}{{ 'products.product.add_to_cart' | t }}{% if match.variants_count == 1 %} — {{ match.price | money }}{% endif %}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}</span>
+                        <span class="sold-out-message hidden">{{ 'products.product.sold_out' | t }}</span>
+                        {%- render 'loading-spinner' -%}
+                      </button>
+                      <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+                    {%- endform -%}
+                  </product-form>
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endfor -%}
+          <p class="an-quiz__none" data-none hidden><a class="an-btn an-btn--lg" href="{{ routes.all_products_collection_url }}">Shop all</a></p>
+        </div>
+        <div class="an-quiz__more" data-more hidden>
+          <p class="an-kicker">{{ s.more_label | escape }}</p>
+          <div>
+            <button type="button" data-move="-1" aria-label="Previous match">←</button>
+            <span data-dots></span>
+            <button type="button" data-move="1" aria-label="Next match">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endunless -%}
+
+  {%- if s.strip -%}
+    <div class="an-quiz__strip" aria-hidden="true">
+      {%- render 'anon-image', image: s.image_1, asset: 'anon-loud-2.jpg', alt: '', sizes: '20vw' -%}
+      {%- render 'anon-image', image: s.image_2, asset: 'anon-someone-1.jpg', alt: '', sizes: '20vw' -%}
+      {%- render 'anon-image', image: s.image_3, asset: 'anon-after-4.jpg', alt: '', sizes: '20vw' -%}
+      {%- render 'anon-image', image: s.image_4, asset: 'anon-remember-2.jpg', alt: '', sizes: '20vw' -%}
+      {%- render 'anon-image', image: s.image_5, asset: 'anon-slow-burn-5.jpg', alt: '', sizes: '20vw' -%}
+    </div>
+  {%- endif -%}
+</anon-quiz>
+
+{% schema %}
+{
+  "name": "ANON scent quiz",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 50,
+  "settings": [
+    { "type": "paragraph", "content": "Order matters: add a Question block, then its Answer blocks right below it. Drag blocks to change the order." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your signature scent" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Take the scent quiz" },
+    { "type": "checkbox", "id": "open", "label": "This is the quiz page", "info": "Shows the start screen and questions in the page. When off, the button opens the quiz over the page.", "default": false },
+    { "type": "checkbox", "id": "use_page", "label": "Open the Quiz page when it exists", "info": "The button then links to the page with the handle quiz, so you only edit the questions there.", "default": true },
+    { "type": "text", "id": "anchor", "label": "Link anchor" },
+    { "type": "header", "content": "Start screen (quiz page)" },
+    { "type": "text", "id": "intro_text", "label": "Text" },
+    { "type": "image_picker", "id": "intro_image", "label": "Background photo" },
+    { "type": "text", "id": "intro_asset", "label": "Built-in image file" },
+    { "type": "header", "content": "Email step" },
+    { "type": "checkbox", "id": "email_step", "label": "Ask for an email before the results", "info": "Emails are saved under Customers with the tags newsletter, scent-quiz and the matched scent.", "default": true },
+    { "type": "text", "id": "email_heading", "label": "Heading", "default": "Almost there" },
+    { "type": "text", "id": "email_text", "label": "Text", "default": "Leave your email to hear about new scents first." },
+    { "type": "text", "id": "email_consent", "label": "Consent text", "default": "I agree to receive marketing emails." },
+    { "type": "text", "id": "email_button", "label": "Button label", "default": "Submit and see my scent" },
+    { "type": "text", "id": "email_skip", "label": "Skip label", "default": "Skip" },
+    { "type": "header", "content": "Results" },
+    { "type": "text", "id": "result_heading", "label": "Heading", "default": "Your scent" },
+    { "type": "range", "id": "limit", "min": 1, "max": 8, "step": 1, "label": "Number of matches", "default": 5 },
+    { "type": "text", "id": "more_label", "label": "Other matches label", "default": "See my other matches" },
+    { "type": "text", "id": "restart_label", "label": "Start over label", "default": "Start over" },
+    { "type": "checkbox", "id": "show_notes", "label": "Show scent notes", "info": "Notes come from product tags such as note:Vanilla.", "default": true },
+    { "type": "text", "id": "notes_heading", "label": "Notes heading", "default": "Scent notes" },
+    { "type": "header", "content": "Photo strip" },
+    { "type": "checkbox", "id": "strip", "label": "Show the photo strip", "default": true },
+    { "type": "image_picker", "id": "image_1", "label": "Photo 1" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo 2" },
+    { "type": "image_picker", "id": "image_3", "label": "Photo 3" },
+    { "type": "image_picker", "id": "image_4", "label": "Photo 4" },
+    { "type": "image_picker", "id": "image_5", "label": "Photo 5" }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Pick a moment." },
+      { "type": "select", "id": "style", "label": "Answer style", "options": [{ "value": "buttons", "label": "Buttons" }, { "value": "photos", "label": "Photos" }, { "value": "list", "label": "List" }], "default": "buttons" },
+      { "type": "image_picker", "id": "background", "label": "Background photo" }
+    ] },
+    { "type": "answer", "name": "Answer", "settings": [
+      { "type": "text", "id": "text", "label": "Answer", "default": "One more drink" },
+      { "type": "product_list", "id": "products", "label": "Matching products", "limit": 8, "info": "Best match first. Each pick gives the product one point." },
+      { "type": "image_picker", "id": "image", "label": "Photo", "info": "Use with the Photos answer style." },
+      { "type": "text", "id": "asset", "label": "Built-in image file" }
+    ] },
+    { "type": "note", "name": "Note photo", "settings": [
+      { "type": "text", "id": "name", "label": "Note name", "info": "Exactly as in the product tag, for example Vanilla." },
+      { "type": "image_picker", "id": "image", "label": "Photo" }
+    ] }
+  ],
+  "presets": [{ "name": "ANON scent quiz", "blocks": [{ "type": "question" }, { "type": "answer" }, { "type": "answer" }] }]
+}
+{% endschema %}
