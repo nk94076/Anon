@@ -38,13 +38,6 @@
         "background": "white"
       }
     },
-    "luxury_banner": {
-      "type": "anon-banner",
-      "settings": {
-        "caption": "<p>The Luxury Collection</p><p>Day &amp; evening · ₹2,499</p>",
-        "asset": "anon-group-luxury.webp"
-      }
-    },
     "luxury": {
       "type": "anon-product-rail",
       "settings": {
@@ -690,7 +683,6 @@
     "hero",
     "signature",
     "still_here",
-    "luxury_banner",
     "luxury",
     "notes",
     "quiz",
