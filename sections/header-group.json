@@ -67,7 +67,7 @@
             "link": "/collections/all",
             "heading_1": "Shop all",
             "heading_link_1": "/collections/all",
-            "links_1": "<ul><li><a href=\"/collections/things-you-feel-later\">Things You Feel Later</a></li><li><a href=\"/collections/the-luxury-collection\">The Luxury Collection</a> (new)</li><li><a href=\"/#discovery\">Discovery Set</a></li><li><a href=\"/pages/bundle\">Build your own set</a></li></ul>",
+            "links_1": "<ul><li><a href=\"/collections/things-you-feel-later\">Things You Feel Later</a></li><li><a href=\"/collections/the-luxury-collection\">The Luxury Collection</a> (new)</li><li><a href=\"/pages/bundle\">Build your own set</a></li></ul>",
             "heading_2": "Shop by scent",
             "links_2": "<ul><li><a href=\"/products/loud\">Loud</a></li><li><a href=\"/products/someone\">Someone</a></li><li><a href=\"/products/after\">After</a></li><li><a href=\"/products/remember\">Remember</a></li><li><a href=\"/products/still-here\">Still Here</a></li><li><a href=\"/products/second-date\">Second Date</a></li><li><a href=\"/products/slow-burn\">Slow Burn</a> (new)</li><li><a href=\"/products/after-midnight\">After Midnight</a> (new)</li></ul>",
             "heading_3": "Shop by notes",
@@ -84,7 +84,7 @@
           "settings": {
             "title": "Gifts",
             "heading_1": "Gifts",
-            "links_1": "<ul><li><a href=\"/pages/gift-guide\">Gift guide</a></li><li><a href=\"/pages/bundle\">Build your own set</a></li><li><a href=\"/#discovery\">Discovery Set</a></li></ul>",
+            "links_1": "<ul><li><a href=\"/pages/gift-guide\">Gift guide</a></li><li><a href=\"/pages/bundle\">Build your own set</a></li></ul>",
             "heading_2": "By budget",
             "links_2": "<ul><li><a href=\"/collections/all?filter.v.price.lte=1500\">Under ₹1,500</a></li><li><a href=\"/collections/all?filter.v.price.lte=2500\">Under ₹2,500</a></li></ul>"
           }

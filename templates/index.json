@@ -498,6 +498,7 @@
     },
     "discovery": {
       "type": "anon-split",
+      "disabled": true,
       "settings": {
         "kicker": "Try before you choose",
         "heading": "The Discovery Set",

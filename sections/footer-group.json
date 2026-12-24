@@ -9,7 +9,7 @@
           "type": "links",
           "settings": {
             "heading": "Shop",
-            "links": "<ul><li><a href=\"/collections/all\">Shop all</a></li><li><a href=\"/#signature\">Things You Feel Later</a></li><li><a href=\"/#luxury\">Luxury Collection</a></li><li><a href=\"/#discovery\">Discovery Set</a></li><li><a href=\"/#notes\">Shop by note</a></li></ul>",
+            "links": "<ul><li><a href=\"/collections/all\">Shop all</a></li><li><a href=\"/#signature\">Things You Feel Later</a></li><li><a href=\"/#luxury\">Luxury Collection</a></li><li><a href=\"/#notes\">Shop by note</a></li></ul>",
             "pages": "gift-guide, bundle"
           }
         },
