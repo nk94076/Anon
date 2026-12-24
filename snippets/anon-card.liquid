@@ -34,7 +34,7 @@
         {%- endif -%}
       {%- elsif bundled contains product.handle -%}
         {%- assign main_asset = 'anon-bottle-' | append: product.handle | append: '.webp' -%}
-        {%- assign hover_asset = 'anon-' | append: product.handle | append: '-1.jpg' -%}
+        {%- assign hover_asset = 'anon-life-' | append: product.handle | append: '.jpg' -%}
         {%- render 'anon-image', asset: main_asset, alt: product.title, class: 'an-card__img an-card__img--main' -%}
         {%- render 'anon-image', asset: hover_asset, alt: '', class: 'an-card__img an-card__img--hover' -%}
       {%- else -%}
