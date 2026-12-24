@@ -64,7 +64,7 @@
           "type": "note",
           "settings": {
             "title": "Woody",
-            "text": "Loud, Someone, After, Remember, Slow Burn",
+            "text": "Every ANON perfume",
             "link": "/collections/all/woody",
             "asset": "anon-slow-burn-5.jpg"
           }
@@ -73,7 +73,7 @@
           "type": "note",
           "settings": {
             "title": "Floral",
-            "text": "Loud, Someone, After",
+            "text": "Loud, Someone, After, Still Here, After Midnight",
             "link": "/collections/all/floral",
             "asset": "anon-second-date-5.jpg"
           }
@@ -82,7 +82,7 @@
           "type": "note",
           "settings": {
             "title": "Fresh",
-            "text": "Loud, After, Remember",
+            "text": "All except Someone and Still Here",
             "link": "/collections/all/fresh",
             "asset": "anon-still-here-1.jpg"
           }
@@ -91,7 +91,7 @@
           "type": "note",
           "settings": {
             "title": "Amber",
-            "text": "Someone, After, Remember, Slow Burn",
+            "text": "All except Loud and Second Date",
             "link": "/collections/all/amber",
             "asset": "anon-after-4.jpg"
           }
@@ -135,6 +135,7 @@
             "text": "Woody",
             "products": [
               "slow-burn",
+              "second-date",
               "loud",
               "remember"
             ]
@@ -146,8 +147,9 @@
             "text": "Floral",
             "products": [
               "loud",
-              "after",
-              "someone"
+              "still-here",
+              "someone",
+              "after"
             ]
           }
         },
@@ -156,9 +158,10 @@
           "settings": {
             "text": "Fresh",
             "products": [
+              "after-midnight",
               "remember",
-              "still-here",
-              "loud"
+              "slow-burn",
+              "second-date"
             ]
           }
         },
@@ -169,6 +172,7 @@
             "products": [
               "someone",
               "after",
+              "still-here",
               "slow-burn"
             ]
           }
@@ -188,9 +192,9 @@
           "settings": {
             "text": "Smoky",
             "products": [
-              "after-midnight",
-              "slow-burn",
-              "loud"
+              "loud",
+              "someone",
+              "after"
             ]
           }
         },
@@ -386,9 +390,9 @@
             "title": "Loud",
             "line": "Loud without saying a word.",
             "top": "Litchi, Rhubarb, Bergamot",
-            "middle": "Turkish Rose, Musk, Vanilla",
-            "base": "Cashmere, Incense, Cedar, Vetiver",
-            "asset": "anon-loud-2.jpg"
+            "middle": "Turkish Rose, Peony, Musk, Vanilla",
+            "base": "Cashmeran, Incense, Cedar, Vetiver",
+            "asset": "anon-life-loud.jpg"
           }
         },
         "b2": {
@@ -400,7 +404,7 @@
             "top": "Plum, Apple, Licorice, Cumin, Pink Pepper",
             "middle": "Labdanum, Amber, Patchouli, Ylang Ylang",
             "base": "Tobacco, Honey, Vanilla, Sandalwood, Musk, Cashmere Wood",
-            "asset": "anon-someone-2.jpg"
+            "asset": "anon-life-someone.jpg"
           }
         },
         "b3": {
@@ -410,9 +414,9 @@
             "title": "After",
             "line": "Stays after you leave.",
             "top": "Cinnamon, Nutmeg, Bergamot",
-            "middle": "Dates, Praline, Tuberose",
+            "middle": "Dates, Praline, Tuberose, Floral notes",
             "base": "Vanilla, Tonka Bean, Amberwood, Myrrh, Benzoin, Agarwood",
-            "asset": "anon-after-2.jpg"
+            "asset": "anon-life-after.jpg"
           }
         },
         "b4": {
@@ -424,7 +428,55 @@
             "top": "Calabrian Bergamot, Pepper",
             "middle": "Sichuan Pepper, Lavender, Pink Pepper, Vetiver, Patchouli, Geranium, Elemi",
             "base": "Amber, Cedar, Labdanum",
-            "asset": "anon-remember-2.jpg"
+            "asset": "anon-life-remember.jpg"
+          }
+        },
+        "b5": {
+          "type": "scent",
+          "settings": {
+            "product": "still-here",
+            "title": "Still Here",
+            "line": "Lingering & comforting long after you leave.",
+            "top": "Black Currant, Saffron",
+            "middle": "Rose",
+            "base": "Amber, Patchouli",
+            "asset": "anon-life-still-here.jpg"
+          }
+        },
+        "b6": {
+          "type": "scent",
+          "settings": {
+            "product": "second-date",
+            "title": "Second Date",
+            "line": "You already know the feeling.",
+            "top": "Vanilla, Powdery notes, Fresh Spicy notes",
+            "middle": "Lavender, White Pepper",
+            "base": "Earthy and Sweet Vetiver",
+            "asset": "anon-life-second-date.jpg"
+          }
+        },
+        "b7": {
+          "type": "scent",
+          "settings": {
+            "product": "slow-burn",
+            "title": "Slow Burn",
+            "line": "Takes its time.",
+            "top": "Lemon, Ginger, Lavender, Mint",
+            "middle": "Apple, Juniper, Guatemalan Cardamom, Geranium",
+            "base": "Tonka Bean, Amberwood, Haitian Vetiver",
+            "asset": "anon-life-slow-burn.jpg"
+          }
+        },
+        "b8": {
+          "type": "scent",
+          "settings": {
+            "product": "after-midnight",
+            "title": "After Midnight",
+            "line": "Some nights stay.",
+            "top": "Grapefruit, Violet Leaf",
+            "middle": "Sea Notes, Violet, Woody notes, Rosewood",
+            "base": "Ambergris, Amberwood",
+            "asset": "anon-life-after-midnight.jpg"
           }
         }
       },
@@ -432,16 +484,21 @@
         "b1",
         "b2",
         "b3",
-        "b4"
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8"
       ],
       "settings": {
         "heading": "Scent direction",
-        "text": "Top, middle and base notes of the signature four.",
+        "text": "Top, middle and base notes of all eight.",
         "anchor": "direction"
       }
     },
     "discovery": {
       "type": "anon-split",
+      "disabled": true,
       "settings": {
         "kicker": "Try before you choose",
         "heading": "The Discovery Set",
