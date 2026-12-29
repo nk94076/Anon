@@ -3,14 +3,22 @@
     <h2>{{ section.settings.heading | escape }}</h2>
     {%- if section.settings.text != blank -%}<p>{{ section.settings.text | escape }}</p>{%- endif -%}
   </div>
-  <anon-strip class="an-strip" tabindex="0" role="region" aria-label="{{ section.settings.heading | escape }}">
+  <anon-strip class="an-strip" role="region" aria-label="{{ section.settings.heading | escape }}">
+    <div class="an-strip__row" data-row tabindex="0">
     {%- for block in section.blocks -%}
       {%- assign link = block.settings.link | default: section.settings.profile_link -%}
       {%- if link != blank -%}<a href="{{ link }}" class="an-post" {{ block.shopify_attributes }}>{%- else -%}<div class="an-post" {{ block.shopify_attributes }}>{%- endif -%}
-        {%- render 'anon-image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.alt, sizes: '320px' -%}
+        {%- render 'anon-image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.alt, sizes: '(min-width: 1500px) 320px, (min-width: 1000px) 23vw, 230px' -%}
         {%- if block.settings.label != blank -%}<span>{{ block.settings.label | escape }}</span>{%- endif -%}
       {%- if link != blank -%}</a>{%- else -%}</div>{%- endif -%}
     {%- endfor -%}
+    </div>
+    {%- if section.blocks.size > 1 -%}
+      <div class="an-pager an-strip__nav" data-nav hidden>
+        <button type="button" data-step="-1" aria-label="{{ 'general.slider.previous_slide' | t }}">&larr;</button>
+        <button type="button" data-step="1" aria-label="{{ 'general.slider.next_slide' | t }}">&rarr;</button>
+      </div>
+    {%- endif -%}
   </anon-strip>
 </div>
 

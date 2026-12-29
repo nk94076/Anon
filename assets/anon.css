@@ -211,9 +211,11 @@ html:not(.anon-scrolled) body:has(#MainContent>.shopify-section:first-child .an-
 /* Community */
 .an-comm{padding:clamp(50px,6vw,80px) 0;overflow:hidden}
 .an-comm .an-head p{max-width:520px;margin:10px auto 0;padding:0 16px;font-size:12px;text-transform:uppercase}
-.an-strip{display:flex;gap:14px;align-items:center;margin-top:36px;overflow-x:auto;scrollbar-width:none}.an-strip::-webkit-scrollbar{display:none}
-.an-post{flex:none;width:clamp(170px,17vw,240px);aspect-ratio:3/4;position:relative;overflow:hidden;color:var(--an-ink)}
-.an-post:nth-child(4){width:clamp(220px,22vw,320px)}
+.an-strip{display:block;margin-top:14px}
+.an-strip__row{--post:clamp(170px,17vw,240px);display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:calc(var(--post)*.23) 0;cursor:grab}.an-strip__row::-webkit-scrollbar{display:none}
+.an-strip__row.is-dragging{cursor:grabbing;user-select:none}
+.an-strip__nav{margin-top:4px}
+.an-post{flex:none;width:var(--post);aspect-ratio:3/4;position:relative;overflow:hidden;color:var(--an-ink);will-change:transform}
 .an-post img{width:100%;height:100%;object-fit:cover}
 .an-post span{position:absolute;left:10px;bottom:10px;background:#fff;font:700 10px/1 var(--an-h);letter-spacing:.08em;padding:6px 8px;text-transform:uppercase}
 
