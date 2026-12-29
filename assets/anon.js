@@ -41,12 +41,173 @@
     }
   });
 
+  // Endless photo strip. The photo nearest the centre is enlarged, and the size follows the slide.
   define('anon-strip', class extends HTMLElement {
     connectedCallback() {
-      requestAnimationFrame(() => {
-        const middle = this.children[3];
-        if (middle) this.scrollLeft = middle.offsetLeft - this.offsetLeft - (this.clientWidth - middle.offsetWidth) / 2;
+      if (this.row) return;
+      this.row = this.querySelector('[data-row]');
+      const posts = [...this.row.children];
+      this.count = posts.length;
+      if (this.count < 2) return;
+      const copies = () =>
+        posts.map((post) => {
+          const copy = post.cloneNode(true);
+          copy.setAttribute('aria-hidden', 'true');
+          copy.removeAttribute('data-shopify-editor-block');
+          if (copy.matches('a')) copy.tabIndex = -1;
+          return copy;
+        });
+      // Enough copies on each side to fill a wide screen even when there are only a few photos.
+      this.sets = Math.max(1, Math.ceil(8 / this.count));
+      for (let n = 0; n < this.sets; n++) {
+        this.row.prepend(...copies());
+        this.row.append(...copies());
+      }
+      this.posts = [...this.row.children];
+      this.posts.forEach((post) => post.querySelectorAll('img').forEach((img) => (img.draggable = false)));
+      const nav = this.querySelector('[data-nav]');
+      if (nav) nav.hidden = false;
+      nav?.addEventListener('click', ({ target }) => {
+        const button = target.closest('[data-step]');
+        if (button) this.go(this.centre() + Number(button.dataset.step));
       });
+
+      this.row.addEventListener('scroll', () => this.onScroll(), { passive: true });
+      this.row.addEventListener('keydown', (event) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        this.go(this.centre() + step);
+      });
+      this.row.addEventListener('click', (event) => this.onClick(event), true);
+      this.row.addEventListener('dragstart', (event) => event.preventDefault());
+      this.row.addEventListener('pointerdown', (event) => this.onDown(event));
+      this.addEventListener('shopify:block:select', ({ target }) => this.go(this.posts.indexOf(target.closest('.an-post'))));
+
+      this.active = this.sets * this.count + Math.min(3, this.count - 1);
+      this.observer = new ResizeObserver(() => {
+        this.measure();
+        this.row.scrollLeft = this.leftOf(this.active);
+        this.paint();
+      });
+      this.observer.observe(this.row);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      clearTimeout(this.idle);
+      this.stopDrag?.();
+    }
+
+    measure() {
+      this.size = this.posts[0].offsetWidth;
+      this.pitch = this.posts[1].offsetLeft - this.posts[0].offsetLeft;
+    }
+
+    leftOf(index) {
+      return index * this.pitch - (this.row.clientWidth - this.size) / 2;
+    }
+
+    position() {
+      return (this.row.scrollLeft + (this.row.clientWidth - this.size) / 2) / this.pitch;
+    }
+
+    centre() {
+      return this.target ?? Math.round(this.position());
+    }
+
+    go(index) {
+      if (index < 0 || index >= this.posts.length) return;
+      this.target = index;
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.row.scrollTo({ left: this.leftOf(index), behavior: still ? 'auto' : 'smooth' });
+      this.settleSoon();
+    }
+
+    onScroll() {
+      if (!this.frame) {
+        this.frame = requestAnimationFrame(() => {
+          this.frame = null;
+          this.paint();
+        });
+      }
+      this.settleSoon();
+    }
+
+    paint() {
+      const at = this.position();
+      const grow = this.posts.map((_, index) => Math.max(0, 1 - Math.abs(index - at)) / 3);
+      const total = grow.reduce((sum, value) => sum + value, 0);
+      let before = 0;
+      this.posts.forEach((post, index) => {
+        // Neighbours move aside so that the gaps stay even around the enlarged photo.
+        const shift = ((before - (total - before - grow[index])) * this.size) / 2;
+        before += grow[index];
+        post.style.transform = `translateX(${shift.toFixed(2)}px) scale(${(1 + grow[index]).toFixed(4)})`;
+      });
+    }
+
+    settleSoon() {
+      clearTimeout(this.idle);
+      this.idle = setTimeout(() => this.settle(), 140);
+    }
+
+    // Once the slide stops: centre the nearest photo, then return to the middle set so it never runs out.
+    settle() {
+      if (this.dragging) return;
+      const index = this.centre();
+      if (Math.abs(this.row.scrollLeft - this.leftOf(index)) > 2 && this.tried !== index) {
+        this.tried = index;
+        this.go(index);
+        return;
+      }
+      this.target = null;
+      this.tried = null;
+      const first = this.sets * this.count;
+      this.active = first + (((index - first) % this.count) + this.count) % this.count;
+      if (this.active !== index) {
+        this.row.scrollLeft = this.leftOf(this.active);
+        this.paint();
+      }
+    }
+
+    // Touch screens slide natively; a mouse needs dragging.
+    onDown(event) {
+      this.moved = false;
+      this.target = null;
+      this.tried = null;
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      const startX = event.clientX;
+      const startLeft = this.row.scrollLeft;
+      this.dragging = true;
+      const move = ({ clientX }) => {
+        if (Math.abs(clientX - startX) > 5) this.moved = true;
+        if (!this.moved) return;
+        this.row.classList.add('is-dragging');
+        this.row.scrollLeft = startLeft - (clientX - startX);
+      };
+      this.stopDrag = () => {
+        this.dragging = false;
+        this.row.classList.remove('is-dragging');
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', this.stopDrag);
+        window.removeEventListener('pointercancel', this.stopDrag);
+        this.settleSoon();
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', this.stopDrag);
+      window.addEventListener('pointercancel', this.stopDrag);
+    }
+
+    // A click after dragging does nothing; a click on a side photo brings it to the centre.
+    onClick(event) {
+      const index = this.posts.indexOf(event.target.closest('.an-post'));
+      if (index < 0) return;
+      if (!this.moved && index === Math.round(this.position())) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!this.moved) this.go(index);
+      this.moved = false;
     }
   });
 

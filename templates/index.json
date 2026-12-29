@@ -31,8 +31,8 @@
         "product": "still-here",
         "add_to_cart": false,
         "button_label": "Shop now",
-        "asset": "anon-bottle-still-here.webp",
-        "image_fit": "contain",
+        "asset": "anon-still-here-curtain.jpg",
+        "image_fit": "cover",
         "image_left": true,
         "align": "center",
         "background": "white"
@@ -514,64 +514,64 @@
         "b1": {
           "type": "post",
           "settings": {
-            "asset": "anon-second-date-2.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-slow-burn.jpg",
+            "alt": "Model resting on ANON Slow Burn",
             "label": "@anon.parfums"
           }
         },
         "b2": {
           "type": "post",
           "settings": {
-            "asset": "anon-loud-5.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-second-date.jpg",
+            "alt": "ANON Second Date held behind a leather jacket",
             "label": "@anon.parfums"
           }
         },
         "b3": {
           "type": "post",
           "settings": {
-            "asset": "anon-someone-6.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-loud.jpg",
+            "alt": "Model holding ANON Loud",
             "label": "@anon.parfums"
           }
         },
         "b4": {
           "type": "post",
           "settings": {
-            "asset": "anon-after-midnight-3.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-after.jpg",
+            "alt": "Model in a leather jacket holding ANON After",
             "label": "@anon.parfums"
           }
         },
         "b5": {
           "type": "post",
           "settings": {
-            "asset": "anon-still-here-4.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-someone.jpg",
+            "alt": "Couple with ANON Someone",
             "label": "@anon.parfums"
           }
         },
         "b6": {
           "type": "post",
           "settings": {
-            "asset": "anon-remember-5.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-after-midnight.jpg",
+            "alt": "ANON After Midnight held out at night",
             "label": "@anon.parfums"
           }
         },
         "b7": {
           "type": "post",
           "settings": {
-            "asset": "anon-slow-burn-3.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-remember.jpg",
+            "alt": "Model holding ANON Remember",
             "label": "@anon.parfums"
           }
         },
         "b8": {
           "type": "post",
           "settings": {
-            "asset": "anon-after-midnight-4.jpg",
-            "alt": "Community photo",
+            "asset": "anon-community-still-here.jpg",
+            "alt": "Hand holding ANON Still Here",
             "label": "@anon.parfums"
           }
         }
@@ -639,7 +639,7 @@
         "text_2": "<p>You don’t need a personality. Your scent is your personality.</p>",
         "button_label": "Shop all",
         "button_link": "/collections/all",
-        "asset": "anon-loud-4.jpg",
+        "asset": "anon-about-box.jpg",
         "image_fit": "cover",
         "image_left": false,
         "align": "left",
@@ -652,26 +652,30 @@
       "blocks": {
         "b1": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/anon-things-you-feel-later.mp4",
+            "product": "loud"
+          }
         },
         "b2": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/anon-meet-the-scents.mp4",
+            "product": "still-here"
+          }
         },
         "b3": {
           "type": "video",
-          "settings": {}
-        },
-        "b4": {
-          "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/anon-introducing-luxury.mp4",
+            "product": "after-midnight"
+          }
         }
       },
       "block_order": [
         "b1",
         "b2",
-        "b3",
-        "b4"
+        "b3"
       ],
       "settings": {
         "heading": "Watch and shop",
