@@ -652,26 +652,30 @@
       "blocks": {
         "b1": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/anon-things-you-feel-later.mp4",
+            "product": "loud"
+          }
         },
         "b2": {
           "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/anon-meet-the-scents.mp4",
+            "product": "still-here"
+          }
         },
         "b3": {
           "type": "video",
-          "settings": {}
-        },
-        "b4": {
-          "type": "video",
-          "settings": {}
+          "settings": {
+            "video": "shopify://files/videos/anon-introducing-luxury.mp4",
+            "product": "after-midnight"
+          }
         }
       },
       "block_order": [
         "b1",
         "b2",
-        "b3",
-        "b4"
+        "b3"
       ],
       "settings": {
         "heading": "Watch and shop",
