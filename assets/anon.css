@@ -296,3 +296,9 @@ html:not(.anon-scrolled) body:has(#MainContent>.shopify-section:first-child .an-
 .product__info-container .an-acc:last-of-type{border-bottom:0}
 .price-item--save{margin-left:6px}
 .an-pquote{max-width:900px;margin:0 auto;border:0;padding:30px 20px;text-align:center;font:400 clamp(16px,1.6vw,20px)/1.6 var(--an-b)}
+
+/* Product gallery: every photo and video sits in the same square tile, so tall files leave no gaps. The lightbox shows them whole. */
+.product__media-list .product-media-container{width:100%}
+.product__media-list .product-media-container .media{padding-top:100%}
+.product__media-list .product-media-container .media>img,.product__media-list .deferred-media__poster img{height:100%;object-fit:cover}
+.product__media-list .deferred-media video{height:100%;object-fit:contain;background:var(--an-ink)}
